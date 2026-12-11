@@ -323,6 +323,7 @@ const REGLAGES = {
  pdf = bouton de téléchargement. Après avoir changé un texte, refaire les PDF :
  node projects/kylliannia/production/fiches-pdf/generer.mjs */
 const ICONES = {
+ dossier:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13.5h8"/></svg>',
  gomme:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h12"/><path d="M4.5 15.5 14 6a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L11 20H8.5l-4-4a.4.4 0 0 1 0-.5Z"/><path d="m9.5 10.5 5.5 5.5"/></svg>',
  piece:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.8a4 4 0 1 0 0 6.4M7 11h5.5M7 13.5h5"/></svg>',
  tel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path d="m15 4 5 5m0-5-5 5"/></svg>',
@@ -330,6 +331,24 @@ const ICONES = {
 };
 
 const FICHES = [
+ {
+  mots:["CERVEAU","BRAIN","MEMOIRE","GUIDE"],
+  date:"2026-12-11", icone:"dossier", couleur:"#E6DBFF",
+  titre:"Change d'IA sans tout réexpliquer",
+  resume:"Un dossier sur ton ordi que toutes tes IA lisent. Le guide pas à pas, gratuit.",
+  texte:"Tu ranges ton contexte dans un dossier sur ton ordinateur. Claude Code, Codex ou Cursor le lisent avant de travailler, et tu passes de l'une à l'autre sans rien répéter.",
+  etapes:[
+   ["Fais ta copie privée","Sur le modèle GitHub, clique sur « Use this template » et choisis « Private »."],
+   ["Clone-la sur ton ordi","Avec VS Code ou la commande git clone."],
+   ["Ouvre-la avec ton IA","Claude Code, Codex ou Cursor."],
+   ["Dis-lui bonjour","Elle te pose 5 questions et remplit ta mémoire."]
+  ],
+  savoir:[
+   "Il faut une IA qui peut lire et modifier les fichiers de ton ordi. Certaines sont payantes.",
+   "Garde ta copie privée : elle va parler de toi."
+  ],
+  liens:[["Télécharger le guide complet (PDF)","r/guide-cerveau.pdf"],["Voir le modèle sur GitHub","https://github.com/kylliann-larcher/brain-template"]]
+ },
  {
   mots:["BANQUE","ARNAQUE","CONSEILLER","RSA"],
   pdf:"r/fiche-banque.pdf",
