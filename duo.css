@@ -1,0 +1,80 @@
+/* ============ Kylli et Claude ============ */
+
+/* Claude, le compagnon orange */
+.claude{border:0;background:none;padding:0}
+.claude svg{display:block;width:100%;height:auto;overflow:visible}
+.claude .regard{animation:cligne 3.8s infinite;transform-box:fill-box;transform-origin:center}
+
+/* En haut de page */
+.claude-hero{flex:none;width:54px;align-self:center;cursor:pointer;filter:drop-shadow(0 0 18px rgba(217,119,87,.45))}
+.claude-hero.parle svg{animation:sautille .26s ease-in-out infinite alternate}
+.claude-hero.parle .signe{animation:signe .3s ease-in-out infinite alternate}
+@keyframes sautille{to{transform:translateY(-7px)}}
+@keyframes signe{to{transform:translateY(-17px)}}
+#kylli.parle .bouche{animation:mache .2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes mache{to{transform:scaleY(1.9)}}
+.mascotte .bulle{flex:1;transition:background .2s}
+.mascotte .bulle.de-c{background:#FFE6DA}
+body.lecture .claude-hero{display:none}
+
+@media (max-width:759px){
+ body:not(.lecture) #kylli{width:80px}
+ body:not(.lecture) .mascotte{gap:11px;min-height:96px}
+ body:not(.lecture) .mascotte .bulle{font-size:15px;padding:10px 13px}
+ /* la queue de la bulle se tourne vers celui qui parle */
+ .mascotte .bulle.de-c::after{right:auto;left:100%;border-width:9px 0 9px 9px;border-color:transparent transparent transparent #FFE6DA}
+}
+@media (min-width:760px){
+ body:not(.lecture) .mascotte{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;align-items:end;gap:22px 16px}
+ body:not(.lecture) .mascotte .bulle{grid-area:1/1/2/3;justify-self:center;min-height:82px;display:grid;place-content:center}
+ body:not(.lecture) #kylli{grid-area:2/1;width:196px}
+ body:not(.lecture) .claude-hero{grid-area:2/2;align-self:end;width:112px;margin-bottom:10px}
+ body:not(.lecture) .bulle.de-k::after{left:32%}
+ body:not(.lecture) .bulle.de-c::after{left:76%;border-top-color:#FFE6DA}
+}
+
+/* Pendant qu'ils se promènent, leur place en haut de page est vide : jamais de double */
+body.parti .mascotte{visibility:hidden}
+
+/* Le duo qui suit la personne */
+.suite{position:fixed;inset:0;z-index:25;pointer-events:none;display:none;overflow:hidden}
+.suite.la{display:block}
+.compagnon{position:absolute;left:0;top:0;transform-origin:50% 100%}
+.fenetre{clip-path:inset(-60px -40px 0 -40px)} /* ce qui descend sous le bord disparaît « derrière » la carte */
+.suite.coin .fenetre,.compagnon.vole .fenetre{clip-path:none}
+.fond{transition:translate .45s cubic-bezier(.3,1.4,.5,1)}
+.pas{transform-origin:50% 100%;pointer-events:auto;cursor:pointer}
+.suite.coin .pas{pointer-events:none} /* dans le coin, ils ne gênent aucun bouton */
+.pas svg{display:block;width:100%;height:auto;overflow:visible}
+.pas.marche{animation:marche .36s ease-in-out infinite}
+.pas.marche .pa,.vole .pa{animation:patte .18s ease-in-out infinite alternate}
+.pas.marche .pb,.vole .pb{animation:patte .18s -.18s ease-in-out infinite alternate}
+.compagnon.parle .pas:not(.marche){animation:sautille .26s ease-in-out infinite alternate}
+.suite.coin .compagnon:not(.vole) .pas{animation:flotte 3s ease-in-out infinite}
+@keyframes marche{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+@keyframes patte{to{transform:translateY(-9px)}}
+
+/* Les mains passent devant le bord de la carte */
+.mains{position:absolute;left:0;right:0;bottom:-11px;height:22px;pointer-events:none}
+.mains i{position:absolute;bottom:0;width:22%;height:20px;border-radius:9px;background:#2F6FED;box-shadow:inset 0 -5px 0 #1F55C4,0 3px 5px rgba(0,0,0,.25);opacity:0;transform:translateY(-12px) scale(.4);transition:opacity .18s,transform .25s cubic-bezier(.3,1.7,.5,1)}
+.mains i:first-child{left:8%}
+.mains i:last-child{right:8%}
+.cp-c .mains i{width:18%;height:16px;border-radius:2px;background:#D97757;box-shadow:inset 0 -4px 0 #C4654A,0 3px 5px rgba(0,0,0,.25)}
+.mains.la i{opacity:1;transform:none}
+
+/* Le petit Kylli reprend le dessin du grand */
+.robot{filter:drop-shadow(0 0 10px rgba(47,111,237,.55))}
+.robot .yeux>g,.robot .bouche>path,.robot .sourcils{display:none}
+.robot .yeux>.y-neutre,.robot .bouche>.b-neutre{display:inline}
+.robot.content .yeux>.y-neutre,.robot.content .bouche>.b-neutre{display:none}
+.robot.content .yeux>.y-content,.robot.content .bouche>.b-content{display:inline}
+
+.dit{position:absolute;left:0;top:0;margin:0;width:max-content;max-width:min(240px,calc(100vw - 16px));background:#fff;color:var(--encre);font-size:13px;font-weight:700;line-height:1.35;border-radius:13px;padding:7px 12px;box-shadow:0 6px 18px rgba(0,0,0,.3);opacity:0;scale:.9;transition:opacity .18s,scale .25s cubic-bezier(.3,1.6,.5,1)}
+.dit.la{opacity:1;scale:1}
+.dit::after{content:"";position:absolute;top:100%;left:var(--queue,50%);margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.dit.de-c{background:#FFE6DA}
+.dit.de-c::after{border-top-color:#FFE6DA}
+
+/* Un peu d'air au-dessus des cartes où ils aiment se poser */
+.inscription{margin-top:76px}
+#coulisses .chapo{margin-bottom:62px}
