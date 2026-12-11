@@ -319,7 +319,9 @@ const REGLAGES = {
  Ajouter une fiche = ajouter un bloc. L'ordre se fait tout seul par date.
  mots[0] est le mot-clé affiché (et l'adresse : kylliannia.fr/#MOT).
  Pour préparer une fiche sans la montrer : cachee:true.
- Champs facultatifs : chiffres, source, piege, etapes, copie, rubriques, savoir, liens. */
+ Champs facultatifs : chiffres, source, piege, etapes, copie, rubriques, savoir, liens, pdf.
+ pdf = bouton de téléchargement. Après avoir changé un texte, refaire les PDF :
+ node projects/kylliannia/production/fiches-pdf/generer.mjs */
 const ICONES = {
  gomme:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h12"/><path d="M4.5 15.5 14 6a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L11 20H8.5l-4-4a.4.4 0 0 1 0-.5Z"/><path d="m9.5 10.5 5.5 5.5"/></svg>',
  piece:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.8a4 4 0 1 0 0 6.4M7 11h5.5M7 13.5h5"/></svg>',
@@ -330,6 +332,7 @@ const ICONES = {
 const FICHES = [
  {
   mots:["BANQUE","ARNAQUE","CONSEILLER","RSA"],
+  pdf:"r/fiche-banque.pdf",
   date:"2026-12-02", icone:"tel", couleur:"#FFD9D9",
   titre:"Faux conseiller bancaire : le bon réflexe",
   resume:"La rumeur « l'IA a cassé ta banque » peut servir aux escrocs. Voilà quoi faire s'ils appellent.",
@@ -346,6 +349,7 @@ const FICHES = [
  },
  {
   mots:["ARGENT","CICLADE","LIVRET","EPARGNE"],
+  pdf:"r/fiche-argent.pdf",
   date:"2026-11-27", icone:"piece", couleur:"#FFE3C7",
   titre:"Retrouve de l'argent oublié à ton nom",
   resume:"Vieux livret, épargne d'un ancien job, assurance vie : la recherche est gratuite.",
@@ -363,6 +367,7 @@ const FICHES = [
  },
  {
   mots:["EFFACE","EFFACER","EFFACEMENT","RGPD","CNIL","INTERNET"],
+  pdf:"r/fiche-efface.pdf",
   date:"2026-11-25", icone:"gomme", couleur:"#D6E4FF",
   titre:"Efface tes infos d'internet",
   resume:"Fais retirer ton numéro, ton adresse et tes vieilles photos, avec un prompt prêt à copier.",
@@ -462,7 +467,8 @@ function ouverte(f){
   ${bloc(!f.chiffres&&f.source,()=>`<h3>Sources</h3><p class="source">${f.source}</p>`)}
   <div class="actions">
    ${(f.liens||[]).map(([t,u],i)=>`<a class="btn${i?" secondaire":""}" data-lien href="${u}" target="_blank" rel="noopener">${t}</a>`).join("")}
-   <button type="button" class="btn${f.liens?" secondaire":""}" data-partager>Envoyer cette fiche à quelqu'un</button>
+   ${bloc(f.pdf,()=>`<a class="btn${f.liens?" secondaire":""}" data-lien href="${f.pdf}" download="KylliannIA-${cle(f).toLowerCase()}.pdf">Télécharger la fiche (PDF)</a>`)}
+   <button type="button" class="btn${f.liens||f.pdf?" secondaire":""}" data-partager>Envoyer cette fiche à quelqu'un</button>
   </div>
  </article>
  <div class="autres">${liste(fiches.filter(x=>x!==f).slice(0,3),"Les autres fiches")}</div>`;
