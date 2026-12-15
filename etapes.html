@@ -4,56 +4,161 @@
 <meta name="description" content="Toutes les étapes des vidéos KylliannIA, la plus récente en haut : les outils, les réglages et les phrases à copier.">
 <meta property="og:title" content="KylliannIA · Les étapes de chaque vidéo">
 <meta property="og:description" content="Vu dans une vidéo ? Toutes les étapes sont ici, la plus récente en haut.">
+<meta property="og:site_name" content="KylliannIA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kylliannia.fr/etapes.html">
 <meta property="og:image" content="https://kylliannia.fr/r/apercu.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E1A3A">
 <link rel="canonical" href="https://kylliannia.fr/etapes.html">
 <link rel="icon" href="r/kylli.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--nuit:#0E1A3A;--cercle:#16275A;--bleu:#2F6FED;--orange:#FF8A3D;--encre:#1B2A4A;--ecran:#E8F0FF;--gris:#A5B2D4}
+:root{--nuit:#0E1A3A;--cercle:#16275A;--bleu:#2F6FED;--bleu2:#1F55C4;--orange:#FF8A3D;--encre:#1B2A4A;--ecran:#E8F0FF;--gris:#A5B2D4}
 *{box-sizing:border-box}
-body{margin:0;font-family:Poppins,system-ui,sans-serif;font-weight:500;line-height:1.5;color:#fff;background:var(--nuit);min-height:100vh}
+[hidden]{display:none!important}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;font-weight:500;line-height:1.5;color:#fff;background:var(--nuit);min-height:100vh;overflow-x:hidden}
 body::before{content:"";position:fixed;border-radius:50%;background:var(--cercle);z-index:-1;opacity:.75;width:520px;height:520px;top:-200px;right:-220px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .page{max-width:760px;margin:0 auto;padding:0 18px 48px}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:16px 0}
 .marque{font-weight:800;font-size:19px;text-decoration:none;color:#fff}.marque b{color:var(--orange)}
-.lien{font-size:14px;font-weight:700;color:#fff;text-decoration:none;border:2px solid var(--bleu);border-radius:30px;padding:6px 15px}
+.liens{display:flex;gap:8px;align-items:center}
+.lien{font-size:14px;font-weight:700;color:#fff;text-decoration:none;border:2px solid var(--bleu);border-radius:30px;padding:6px 15px;white-space:nowrap}
+.lien:hover,.lien.plein{background:var(--bleu)}
+@media (max-width:480px){.lien .long{display:none}}
 h1{font-size:30px;line-height:1.15;margin:18px 0 6px}h1 em{font-style:normal;color:var(--orange)}
 .intro{color:var(--gris);margin:0 0 22px}
 .carte{background:var(--ecran);color:var(--encre);border-radius:18px;padding:20px 20px 16px;margin:0 0 18px;scroll-margin-top:16px}
 .carte .meta{font-size:13px;font-weight:700;color:#56637E;margin:0}
+.carte .neuf{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;color:var(--encre);background:var(--orange);border-radius:8px;padding:0 8px}
 .carte h2{font-size:22px;line-height:1.2;margin:4px 0 8px}
 .carte .resume{margin:0 0 12px}
 .carte ol{margin:0;padding-left:22px}.carte li{margin:0 0 10px}
 .carte li b{display:block}
-.carte .copie{display:block;background:#fff;border:2px dashed #B8C6E8;border-radius:10px;padding:8px 10px;margin-top:4px;font-size:14px;white-space:pre-wrap}
+.copie{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:2px dashed #B8C6E8;border-radius:10px;padding:8px 8px 8px 10px;margin-top:4px}
+.copie span{flex:1 1 200px;font-size:14px;white-space:pre-wrap}
+.copie button{font-weight:800;font-size:14px;color:#fff;background:var(--bleu);border:0;border-radius:10px;padding:7px 14px}
+.copie button.ok{background:#137A55}
 .carte .limites{font-size:14px;color:#56637E;margin:10px 0 0}
 .carte .sources{font-size:12px;color:#56637E;margin:10px 0 0;word-break:break-word}
 .carte .sources a{color:#2F55B0}
+.partager{display:block;width:100%;margin-top:14px;font-weight:800;font-size:15px;color:var(--encre);background:#fff;border:2px solid #BECBEB;border-radius:14px;padding:11px 16px}
+.partager:hover{border-color:var(--bleu)}
+.suivre-bloc{background:var(--cercle);border:2px solid var(--bleu2);border-radius:22px;padding:18px;margin:0 0 18px;text-align:center}
+.suivre-bloc h2{margin:0 0 4px;font-size:19px;line-height:1.3}
+.suivre-bloc h2 em{font-style:normal;color:var(--orange)}
+.suivre-bloc p{margin:0 0 12px;color:var(--ecran);font-size:15px}
+.suivre-bloc .boutons{display:grid;gap:10px}
+.suivre-bloc a{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;border-radius:14px;padding:12px 16px;background:#fff;color:var(--encre);border:2px solid #BECBEB}
+.suivre-bloc a:first-child{background:var(--orange);border-color:var(--orange)}
+.suivre-bloc svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media (min-width:520px){.suivre-bloc .boutons{grid-template-columns:1fr 1fr}}
+footer{text-align:center;color:var(--gris);font-size:14px;margin-top:26px}
+footer a{color:#fff;font-weight:700}
 .vide{color:var(--gris)}
 </style></head>
 <body><div class="page">
-<header><a class="marque" href="./">Kylliann<b>IA</b></a><a class="lien" href="./">Les fiches</a></header>
+<header><a class="marque" href="./">Kylliann<b>IA</b></a>
+ <nav class="liens"><a class="lien" href="./">Les fiches</a><a class="lien plein" id="suivre-tete" data-suivre="tiktok" href="https://www.tiktok.com/@kylliannia.ia" target="_blank" rel="noopener"><span class="long">Suivre sur </span><span class="nom">TikTok</span></a></nav>
+</header>
 <h1>Les étapes de <em>chaque vidéo</em></h1>
 <p class="intro">La plus récente est en haut. Tout est vérifié le jour de la vidéo ; les offres gratuites changent, la date est indiquée.</p>
 <main id="liste"><p class="vide">Chargement…</p></main>
+<footer><p>Les fiches complètes, les PDF et la recherche par mot-clé : <a href="./">kylliannia.fr</a></p></footer>
 </div>
 <script>
+/* Les vidéos viennent de etapes.json, complété par le pilote à chaque publication (publier_etapes.py).
+   Une vidéo s'affiche à partir de 18 h le jour de sa date (champ "heure" pour une autre heure). */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const jour = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
-fetch("etapes.json", {cache: "no-store"}).then(r => r.json()).then(L => {
-  const m = document.getElementById("liste");
-  if (!L.length) { m.innerHTML = '<p class="vide">Aucune vidéo pour l’instant.</p>'; return; }
-  m.innerHTML = L.map(v => `<article class="carte" id="v${esc(v.numero)}">
-    <p class="meta">Vidéo ${esc(v.numero)} · ${jour(v.date)}</p>
+const sansNumero = t => String(t ?? "").replace(/^\s*\d+\s*[.)]\s*/, "");
+const sortie = v => new Date(`${v.date}T${/^\d{2}:\d{2}$/.test(v.heure) ? v.heure : "18:00"}:00`).getTime();
+const neuve = v => (Date.now() - new Date(v.date + "T00:00:00")) / 864e5 < 8;
+
+/* Statistiques sans cookies (GoatCounter, le même compteur que l'accueil) */
+const enAttente = [];
+const envoyer = e => { try { window.goatcounter.count(e); } catch (x) {} };
+const gc = document.createElement("script"); gc.async = true; gc.src = "https://gc.zgo.at/count.js";
+gc.dataset.goatcounter = "https://kylliann.goatcounter.com/count";
+gc.onload = () => enAttente.splice(0).forEach(envoyer);
+document.head.appendChild(gc);
+function stat(chemin, titre) {
+  const e = {path: chemin, title: titre || chemin, event: true};
+  if (window.goatcounter && window.goatcounter.count) envoyer(e); else if (enAttente.length < 20) enAttente.push(e);
+}
+
+/* Suivre : d'abord le compte de l'appli d'où vient la personne (navigateur intégré) */
+const RESEAUX = {
+  tiktok: {nom: "TikTok", url: "https://www.tiktok.com/@kylliannia.ia",
+    icone: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.9"/></svg>'},
+  instagram: {nom: "Instagram", url: "https://www.instagram.com/kylliannia/",
+    icone: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>'}
+};
+const VIENT_DE = (() => {
+  const u = navigator.userAgent, r = document.referrer;
+  if (/Instagram/i.test(u) || /instagram\.com/.test(r)) return "instagram";
+  if (/musical_ly|TikTok|Bytedance/i.test(u) || /tiktok\.com/.test(r)) return "tiktok";
+  return "";
+})();
+const ORDRE = VIENT_DE === "instagram" ? ["instagram", "tiktok"] : ["tiktok", "instagram"];
+{
+  const t = document.getElementById("suivre-tete"), k = ORDRE[0];
+  t.href = RESEAUX[k].url; t.dataset.suivre = k; t.querySelector(".nom").textContent = RESEAUX[k].nom;
+}
+const suivre = () => `<aside class="suivre-bloc" aria-label="Suivre KylliannIA">
+  <h2>Une astuce IA gratuite <em>chaque soir à 18 h</em></h2>
+  <p>Kylli et Claudy te la montrent en 30 secondes.</p>
+  <div class="boutons">${ORDRE.map(k => `<a data-suivre="${k}" href="${RESEAUX[k].url}" target="_blank" rel="noopener">${RESEAUX[k].icone}Suivre sur ${RESEAUX[k].nom}</a>`).join("")}</div>
+</aside>`;
+
+const carte = v => {
+  const sources = (Array.isArray(v.sources) ? v.sources : []).filter(u => /^https:\/\/[^\s"<>]+$/i.test(u));
+  return `<article class="carte" id="v${esc(v.numero)}">
+    <p class="meta">Vidéo ${esc(v.numero)} · ${jour(v.date)}${neuve(v) ? '<span class="neuf">Nouveau</span>' : ""}</p>
     <h2>${esc(v.titre)}</h2>
     ${v.resume ? `<p class="resume">${esc(v.resume)}</p>` : ""}
-    <ol>${(v.etapes || []).map(e => `<li><b>${esc(e.titre)}</b>${e.detail ? esc(e.detail) : ""}${e.copier ? `<span class="copie">${esc(e.copier)}</span>` : ""}</li>`).join("")}</ol>
+    <ol>${(v.etapes || []).map(e => `<li><b>${esc(sansNumero(e.titre))}</b>${e.detail ? esc(e.detail) : ""}${e.copier ? `<span class="copie"><span>${esc(e.copier)}</span><button type="button" data-copier>Copier</button></span>` : ""}</li>`).join("")}</ol>
     ${v.limites ? `<p class="limites">${esc(v.limites)}</p>` : ""}
-    ${(v.sources || []).length ? `<p class="sources">Sources (vérifiées le ${jour(v.verifie || v.date)}) : ${v.sources.map(u => `<a href="${esc(u)}" rel="noopener">${esc(u.replace(/^https?:\/\//, "").split("/")[0])}</a>`).join(" · ")}</p>` : ""}
-  </article>`).join("");
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+    ${sources.length ? `<p class="sources">Sources (vérifiées le ${jour(v.verifie || v.date)}) : ${sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.slice(8).split("/")[0])}</a>`).join(" · ")}</p>` : ""}
+    <button type="button" class="partager" data-partager>Envoyer ces étapes à quelqu'un</button>
+  </article>`;
+};
+
+fetch("etapes.json", {cache: "no-cache"}).then(r => r.json()).then(L => {
+  const m = document.getElementById("liste"), maintenant = Date.now();
+  L = (Array.isArray(L) ? L : []).filter(v => v && /^\d{3}$/.test(v.numero) && /^\d{4}-\d{2}-\d{2}$/.test(v.date) && !(sortie(v) > maintenant));
+  if (!L.length) { m.innerHTML = '<p class="vide">Aucune vidéo pour l’instant.</p>' + suivre(); return; }
+  // le bloc « suivre » juste après la vidéo la plus récente, celle qu'on vient de voir
+  m.innerHTML = L.map((v, i) => carte(v) + (i === 0 ? suivre() : "")).join("");
+  let h = ""; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  const cible = h && document.getElementById(h);
+  if (cible) { cible.scrollIntoView(); stat(`etapes/lien/${h.slice(1)}`, `Étapes : lien direct ${h}`); }
 }).catch(() => { document.getElementById("liste").innerHTML = '<p class="vide">La liste n’a pas pu se charger. Recharge la page.</p>'; });
+
+function copier(texte) { return navigator.clipboard ? navigator.clipboard.writeText(texte) : Promise.reject(); }
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("button,a"); if (!t) return;
+  const c = t.closest(".carte"), num = c ? c.id.slice(1) : "";
+  if (t.hasAttribute("data-copier")) {
+    const s = t.previousElementSibling;
+    copier(s.textContent).then(() => { t.textContent = "Copié !"; t.classList.add("ok"); stat(`etapes/copie/${num}`, `Étapes : texte copié ${num}`); })
+      .catch(() => { getSelection().selectAllChildren(s); t.textContent = "Sélectionné, copie-le"; });
+  }
+  if (t.hasAttribute("data-partager")) {
+    const url = `https://kylliannia.fr/etapes.html#v${num}`, titre = c.querySelector("h2").textContent;
+    stat(`etapes/partage/${num}`, `Étapes : partage ${num}`);
+    if (navigator.share) navigator.share({title: titre, url}).catch(() => {});
+    else copier(url).then(() => { t.textContent = "Lien copié, colle-le où tu veux"; }).catch(() => { t.textContent = url; });
+  }
+  if (t.dataset.suivre && RESEAUX[t.dataset.suivre]) {
+    const ou = t.closest("header") ? "etapes-entete" : "etapes";
+    stat(`suivre/${t.dataset.suivre}/${ou}`, `Suivre sur ${RESEAUX[t.dataset.suivre].nom} (${ou})`);
+  }
+});
 </script>
 </body></html>

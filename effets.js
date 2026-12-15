@@ -56,13 +56,15 @@ kylli.addEventListener("click",()=>{
 });
 
 /* ---------- Le champ de recherche écrit tout seul des exemples ---------- */
-if(!calme&&fiches.length){
+// Les mots des fiches écrites à la main (ceux annoncés dans les vidéos), pris au chargement
+const exemples=fiches.filter(f=>!f.auto).map(cle);
+if(!calme&&exemples.length){
  let i=0,n=0,sens=1;
  (function tape(){
-  const mot=cle(fiches[i]);n+=sens;q.placeholder="Ex. "+mot.slice(0,n);
+  const mot=exemples[i];n+=sens;q.placeholder="Ex. "+mot.slice(0,n);
   let attente=sens>0?130:60;
   if(sens>0&&n>=mot.length){sens=-1;attente=1700;}
-  else if(sens<0&&n<=0){sens=1;i=(i+1)%fiches.length;attente=350;}
+  else if(sens<0&&n<=0){sens=1;i=(i+1)%exemples.length;attente=350;}
   setTimeout(tape,attente);
  })();
 }

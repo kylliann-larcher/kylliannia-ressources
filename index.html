@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KylliannIA · Les fiches des vidéos, gratuites</title>
-<meta name="description" content="Les fiches gratuites des vidéos KylliannIA : effacer tes données d'internet, retrouver de l'argent oublié, déjouer le faux conseiller bancaire.">
-<meta property="og:title" content="KylliannIA · Les fiches des vidéos, gratuites">
-<meta property="og:description" content="Vu dans une vidéo ? Les étapes et les textes à copier sont ici.">
+<title>KylliannIA · Les astuces IA des vidéos, étape par étape</title>
+<meta name="description" content="Les étapes de chaque vidéo KylliannIA, la plus récente en haut : outils IA gratuits, automatisations sans coder, arnaques à éviter. Les textes à copier, sans compte.">
+<meta property="og:title" content="KylliannIA · Les astuces IA des vidéos, étape par étape">
+<meta property="og:description" content="Vu dans une vidéo ? Les étapes et les textes à copier sont ici, gratuits et sans compte.">
+<meta property="og:site_name" content="KylliannIA">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kylliannia.fr/">
 <meta property="og:image" content="https://kylliannia.fr/r/apercu.png">
@@ -146,6 +147,32 @@ h1 em{font-style:normal;color:var(--orange)}
 .inscription .etat:empty{display:none}
 .inscription .etat.ok{color:#5FE0B0}.inscription .etat.ko{color:#FFB27F}
 
+/* Raccourci vers la dernière vidéo (sous la recherche) */
+.derniere{display:flex;align-items:center;gap:12px;margin-top:14px;padding:9px 16px 9px 9px;border-radius:18px;background:rgba(232,240,255,.08);border:2px solid var(--bleu2);text-decoration:none;color:#fff;transition:border-color .15s,background .15s}
+.derniere:hover{border-color:var(--orange);background:rgba(232,240,255,.13)}
+.derniere i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.derniere i::before{content:"";margin-left:3px;border:7px solid transparent;border-left:11px solid var(--encre);border-right:0}
+.derniere small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
+.derniere b{display:block;font-size:15px;line-height:1.3}
+
+/* Une phrase à copier dans une étape */
+.copie-ligne{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;border:2px dashed #BECBEB;border-radius:14px;padding:9px 10px 9px 13px}
+.copie-ligne span{flex:1 1 200px;font-size:14px;color:#2E3D61}
+.copie-ligne button{font-weight:800;font-size:14px;color:#fff;background:var(--bleu);border:0;border-radius:10px;padding:7px 14px}
+.copie-ligne button.ok{background:#137A55}
+
+/* Suivre le compte */
+.suivre-bloc{background:var(--cercle);border:2px solid var(--bleu2);border-radius:26px;padding:20px;max-width:680px;margin:22px auto 0;text-align:center}
+.suivre-bloc h2{margin:0 0 4px;font-size:20px;font-weight:800;line-height:1.3}
+.suivre-bloc h2 em{font-style:normal;color:var(--orange)}
+.suivre-bloc p{margin:0 0 14px;color:var(--ecran);font-size:15px}
+.suivre-bloc .boutons{display:grid;gap:10px}
+.suivre-bloc .btn{display:flex;align-items:center;justify-content:center;gap:9px}
+.suivre-bloc svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.plus{text-align:center;margin:18px 0 0;font-size:14px}
+.plus a{color:var(--ecran);font-weight:700}
+@media (min-width:520px){.suivre-bloc .boutons{grid-template-columns:1fr 1fr}}
+
 footer{max-width:680px;margin:34px auto 0;text-align:center;color:var(--gris);font-size:14px}
 footer p{margin:0 0 10px}
 footer a{color:#fff;font-weight:700}
@@ -181,7 +208,7 @@ body.lecture .retour{display:block;max-width:680px;margin:0 auto 10px}
  <a class="marque" href="#">Kylliann<b>IA</b></a>
  <div class="liens-tete">
   <a class="moi" href="#moi">Qui je suis</a>
-  <a class="suivre" href="https://www.tiktok.com/@kylliannia.ia" target="_blank" rel="noopener"><span class="long">Suivre sur </span>TikTok</a>
+  <a class="suivre" id="suivre-tete" data-suivre="tiktok" href="https://www.tiktok.com/@kylliannia.ia" target="_blank" rel="noopener"><span class="long">Suivre sur </span><span class="nom">TikTok</span></a>
  </div>
 </header>
 
@@ -237,6 +264,7 @@ body.lecture .retour{display:block;max-width:680px;margin:0 auto 10px}
    <label for="q">Le mot-clé de la vidéo</label>
    <input id="q" type="search" placeholder="Ex. ARGENT" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
   </form>
+  <a class="derniere" id="derniere" href="#" hidden><i aria-hidden="true"></i><span><small>La dernière vidéo</small><b></b></span></a>
  </div>
 </section>
 
@@ -294,7 +322,8 @@ body.lecture .retour{display:block;max-width:680px;margin:0 auto 10px}
 </section>
 
 <footer>
- <p>Suis Kylli sur <a href="https://www.tiktok.com/@kylliannia.ia" target="_blank" rel="noopener">TikTok</a><span id="insta" hidden> et <a href="#" target="_blank" rel="noopener">Instagram</a></span>.</p>
+ <p>Suis Kylli sur <a data-suivre="tiktok" href="https://www.tiktok.com/@kylliannia.ia" target="_blank" rel="noopener">TikTok</a><span id="insta" hidden> et <a data-suivre="instagram" href="#" target="_blank" rel="noopener">Instagram</a></span>.</p>
+ <p><a href="etapes.html">Toutes les étapes sur une seule page</a></p>
  <details>
   <summary>Tes données</summary>
   <p>Ton adresse e-mail sert uniquement à t'envoyer les nouvelles fiches. Elle est gérée par Brevo, elle n'est jamais revendue, et tu peux te désinscrire depuis n'importe quel mail.</p>
@@ -317,8 +346,12 @@ const REGLAGES = {
 /* ============ FICHES ============
  Ajouter une fiche = ajouter un bloc. L'ordre se fait tout seul par date.
  mots[0] est le mot-clé affiché (et l'adresse : kylliannia.fr/#MOT).
- Pour préparer une fiche sans la montrer : cachee:true.
- Champs facultatifs : chiffres, source, piege, etapes, copie, rubriques, savoir, liens, pdf.
+ Pour préparer une fiche sans la montrer : cachee:true. Une fiche datée dans le futur
+ s'affiche seule le jour de sa date.
+ Les vidéos du pilote n'ont pas besoin de fiche ici : leurs étapes (etapes.json) deviennent
+ des fiches toutes seules (voir ÉTAPES AUTOMATIQUES). video:"005" relie une fiche écrite
+ à la main à sa vidéo, pour que ses étapes automatiques ne fassent pas doublon.
+ Champs facultatifs : chiffres, source, piege, etapes, copie, rubriques, savoir, liens, pdf, video.
  pdf = bouton de téléchargement. Après avoir changé un texte, refaire les PDF :
  node projects/kylliannia/production/fiches-pdf/generer.mjs */
 const ICONES = {
@@ -328,13 +361,17 @@ const ICONES = {
  tel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path d="m15 4 5 5m0-5-5 5"/></svg>',
  mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>',
  tableau:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/></svg>',
- outils:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><circle cx="17" cy="17" r="3.5"/></svg>'
+ outils:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><circle cx="17" cy="17" r="3.5"/></svg>',
+ video:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="4"/><path d="m10 9 5 3-5 3Z"/></svg>',
+ tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.4 4.6 5 4.9"/></svg>',
+ instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>'
 };
 
 const FICHES = [
  {
   // Vidéo 005 : publiée le 2026-12-15 ; offre gratuite de Make vérifiée ce jour-là.
-  cachee:false,
+  // video:"005" : ses étapes automatiques (etapes.json) ne font pas doublon avec cette fiche.
+  cachee:false, video:"005",
   mots:["FACTURES","FACTURE","MAKE","AUTOMATISATION","AUTOMATISER"],
   date:"2026-12-15", icone:"tableau", couleur:"#DDF3E4",
   titre:"Tes factures se rangent seules dans ton tableau",
@@ -355,7 +392,8 @@ const FICHES = [
   liens:[["Les tarifs de Make","https://www.make.com/en/pricing"]]
  },
  {
-  // Vidéo 004 : à montrer (cachee:false) le jour où la vidéo est publiée.
+  // Vidéo 004 : remplacée par ses étapes automatiques (etapes.json, mot OUTILS),
+  // qui s'affichent seules le 2026-12-16 à 18 h. Garder cachée.
   cachee:true,
   mots:["OUTILS","OUTIL","LISTE"],
   date:"2026-12-15", icone:"outils", couleur:"#FFF0C2",
@@ -464,9 +502,74 @@ const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/[
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=id=>document.getElementById(id);
 const q=$("q"), contenu=$("contenu"), bulle=$("bulle"), kylli=$("kylli"), formulaire=$("inscription");
-const fiches=FICHES.filter(f=>!f.cachee).sort((a,b)=>b.date.localeCompare(a.date));
+const AUJOURDHUI=new Date().toLocaleDateString("sv-SE"); // AAAA-MM-JJ à l'heure de la personne
+const jour=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+const parDate=(a,b)=>b.date.localeCompare(a.date);
+const fiches=FICHES.filter(f=>!f.cachee&&f.date<=AUJOURDHUI).sort(parDate);
+fiches.forEach(f=>{if(f.video)f.mots.push("V"+f.video,f.video);});
 const cle=f=>f.mots[0];
 const trouve=v=>fiches.find(f=>f.mots.some(m=>norm(m)===v));
+// Début de mot-clé, ou d'un outil cité dans la vidéo (ex. GAMMA)
+const correspond=(f,v)=>f.mots.concat(f.outils||[]).some(m=>norm(m).startsWith(v));
+
+/* ============ ÉTAPES AUTOMATIQUES ============
+ Chaque vidéo du pilote ajoute ses étapes à etapes.json (publier_etapes.py). Elles deviennent ici
+ des fiches, visibles à partir de 18 h le jour de leur date (l'heure où la vidéo sort ; champ
+ "heure" pour une autre heure). Mot-clé : le premier de "mots" encore libre, sinon V + numéro.
+ Les mots déjà pris par une fiche plus ancienne lui restent : un vieux lien ne change pas de fiche. */
+const COULEURS=["#E6DBFF","#FFE3C7","#D6E4FF","#DDF3E4","#FFF0C2","#FFD9D9"];
+let etapesChargees=false;
+function ajouterEtapes(L){
+ const deja=new Set(fiches.map(f=>f.video).filter(Boolean));
+ const pris=new Set(fiches.flatMap(f=>f.mots.map(norm)));
+ const lien=u=>/^https:\/\/[^\s"<>]+$/i.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.slice(8).split("/")[0])}</a>`:"";
+ const sansNumero=t=>String(t||"").replace(/^\s*\d+\s*[.)]\s*/,"");
+ for(const v of L.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))){
+  const n=String(v.numero||"");
+  if(!/^\d{3}$/.test(n)||deja.has(n)||!/^\d{4}-\d{2}-\d{2}$/.test(v.date)||!Array.isArray(v.etapes)||!v.etapes.length)continue;
+  const heure=/^\d{2}:\d{2}$/.test(v.heure)?v.heure:"18:00";
+  if(new Date(`${v.date}T${heure}:00`).getTime()>Date.now())continue;
+  const mots=[...(Array.isArray(v.mots)?v.mots:[]),"V"+n,n].map(String).filter(m=>{const k=norm(m);if(!k||pris.has(k))return false;pris.add(k);return true;});
+  const sources=(Array.isArray(v.sources)?v.sources:[]).map(lien).filter(Boolean);
+  deja.add(n);
+  fiches.push({
+   auto:true, video:n, mots, date:v.date, icone:"video", couleur:COULEURS[+n%COULEURS.length],
+   etiquette:/^V\d{3}$/.test(mots[0])?"VIDÉO "+n:"",
+   outils:v.etapes.map(e=>(String(e.titre||"").split("→")[1]||"").match(/[A-Za-zÀ-ÿ0-9]{3,}/)).filter(Boolean).map(m=>m[0]),
+   titre:esc(v.titre), resume:esc(v.resume||""), texte:esc(v.resume||""),
+   etapes:v.etapes.map(e=>[esc(sansNumero(e.titre)),esc(e.detail||""),e.copier?esc(e.copier):""]),
+   savoir:v.limites?[esc(v.limites)]:null,
+   source:sources.length?`Vérifiées le ${jour(v.verifie||v.date)} : ${sources.join(" · ")}`:""
+  });
+ }
+ fiches.sort(parDate);
+}
+
+/* ============ SUIVRE ============
+ La personne arrive souvent du navigateur intégré d'Instagram ou de TikTok :
+ on lui propose d'abord le compte de l'appli où elle est déjà connectée. */
+const RESEAUX={
+ tiktok:{nom:"TikTok",url:"https://www.tiktok.com/@kylliannia.ia"},
+ instagram:{nom:"Instagram",url:REGLAGES.instagram?`https://www.instagram.com/${encodeURIComponent(REGLAGES.instagram)}/`:""}
+};
+const VIENT_DE=(()=>{
+ const u=navigator.userAgent, r=document.referrer;
+ if(/Instagram/i.test(u)||/instagram\.com/.test(r))return "instagram";
+ if(/musical_ly|TikTok|Bytedance/i.test(u)||/tiktok\.com/.test(r))return "tiktok";
+ return "";
+})();
+const ORDRE=(VIENT_DE==="instagram"?["instagram","tiktok"]:["tiktok","instagram"]).filter(k=>RESEAUX[k].url);
+function blocSuivre(){
+ return `<aside class="suivre-bloc" aria-label="Suivre KylliannIA">
+  <h2>Une astuce IA gratuite <em>chaque soir à 18 h</em></h2>
+  <p>Kylli et Claudy te la montrent en 30 secondes.</p>
+  <div class="boutons">${ORDRE.map((k,i)=>`<a class="btn${i?" secondaire":""}" data-suivre="${k}" href="${RESEAUX[k].url}" target="_blank" rel="noopener">${ICONES[k]}Suivre sur ${RESEAUX[k].nom}</a>`).join("")}</div>
+ </aside>`;
+}
+{
+ const t=$("suivre-tete"), k=ORDRE[0];
+ if(k&&k!==t.dataset.suivre){t.href=RESEAUX[k].url;t.dataset.suivre=k;t.querySelector(".nom").textContent=RESEAUX[k].nom;}
+}
 
 // Distance entre deux mots (nombre de lettres à changer), pour les fautes de frappe
 function distance(a,b){
@@ -484,12 +587,19 @@ function devine(v){
 }
 
 /* ============ STATISTIQUES (GoatCounter, sans cookies) ============ */
+// Un événement noté avant que GoatCounter soit chargé (ex. fiche ouverte depuis un lien partagé) attend dans une file.
+const enAttente=[];
+const envoyer=e=>{try{window.goatcounter.count(e);}catch(x){}};
 if(REGLAGES.goatcounter){
  const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";
- g.dataset.goatcounter=`https://${REGLAGES.goatcounter}.goatcounter.com/count`;document.head.appendChild(g);
+ g.dataset.goatcounter=`https://${REGLAGES.goatcounter}.goatcounter.com/count`;
+ g.onload=()=>enAttente.splice(0).forEach(envoyer);
+ document.head.appendChild(g);
 }
 function stat(chemin,titre){
- try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:chemin,title:titre||chemin,event:true});}catch(e){}
+ const e={path:chemin,title:titre||chemin,event:true};
+ if(window.goatcounter&&window.goatcounter.count)envoyer(e);
+ else if(REGLAGES.goatcounter&&enAttente.length<20)enAttente.push(e);
 }
 let minuteur=null;
 function noter(v,issue){clearTimeout(minuteur);minuteur=setTimeout(()=>stat(`recherche/${issue}/${v}`,`${issue} : ${v}`),1400);}
@@ -506,7 +616,7 @@ const icone=f=>`<span class="icone" style="--fond:${f.couleur}">${ICONES[f.icone
 
 function vignette(f){
  return `<li><a href="#${cle(f)}">${icone(f)}
-  <div class="etiquettes"><span class="etiquette">${cle(f)}</span>${estNeuve(f)?'<span class="etiquette neuf">Nouveau</span>':""}</div>
+  <div class="etiquettes"><span class="etiquette">${f.etiquette||cle(f)}</span>${estNeuve(f)?'<span class="etiquette neuf">Nouveau</span>':""}</div>
   <h2>${f.titre}</h2><p>${f.resume}</p></a></li>`;
 }
 function liste(choix,titre){return `<p class="titre-liste">${titre}</p><ul class="grille">${choix.map(vignette).join("")}</ul>`;}
@@ -521,7 +631,7 @@ function ouverte(f){
   ${bloc(f.chiffres&&f.source,()=>`<p class="source">${f.source}</p>`)}
   ${bloc(f.piege,()=>`<div class="piege"><span>CE QUE L'ESCROC PEUT TE DIRE</span><p>${f.piege}</p></div>`)}
   ${bloc(f.rubriques,()=>`<ul class="rubriques">${f.rubriques.map(([n,c])=>`<li>${n}<span>${c}</span></li>`).join("")}</ul>`)}
-  ${bloc(f.etapes,()=>`<h3>Comment faire</h3><ol class="etapes">${f.etapes.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join("")}</ol>`)}
+  ${bloc(f.etapes,()=>`<h3>Comment faire</h3><ol class="etapes">${f.etapes.map(([t,d,c],i)=>`<li><b>${t}</b>${d}${c?`<span class="copie-ligne"><span id="copie-${i}">${c}</span><button type="button" data-copier data-cible="copie-${i}">Copier</button></span>`:""}</li>`).join("")}</ol>`)}
   ${bloc(f.copie,()=>`<h3>${f.copie.titre}</h3><div class="copie"><p id="a-copier">${esc(f.copie.texte)}</p><button type="button" data-copier>${f.copie.bouton}</button></div>`)}
   ${bloc(f.savoir,()=>`<h3>À savoir</h3><ul class="savoir">${f.savoir.map(s=>`<li>${s}</li>`).join("")}</ul>`)}
   ${bloc(!f.chiffres&&f.source,()=>`<h3>Sources</h3><p class="source">${f.source}</p>`)}
@@ -531,6 +641,7 @@ function ouverte(f){
    <button type="button" class="btn${f.liens||f.pdf?" secondaire":""}" data-partager>Envoyer cette fiche à quelqu'un</button>
   </div>
  </article>
+ ${blocSuivre()}
  <div class="autres">${liste(fiches.filter(x=>x!==f).slice(0,3),"Les autres fiches")}</div>`;
 }
 
@@ -546,7 +657,14 @@ function montrer(f){
 function accueil(choix,titre,avant){
  courante=null;
  document.body.classList.remove("lecture");
- contenu.innerHTML=(avant||"")+liste(choix||fiches,titre||"Toutes les fiches");
+ // Page d'accueil complète (pas une recherche) : on propose de suivre sous la liste
+ contenu.innerHTML=(avant||"")+liste(choix||fiches,titre||"Toutes les fiches")+(choix?"":blocSuivre());
+}
+// Le raccourci « La dernière vidéo » sous la recherche
+function majDerniere(){
+ const a=$("derniere"), d=fiches[0];
+ a.hidden=!d;
+ if(d){a.href="#"+cle(d);a.querySelector("b").innerHTML=d.titre;}
 }
 
 /* ============ NAVIGATION ============
@@ -569,7 +687,7 @@ function chercher(valide){
  const v=norm(q.value);
  if(!v){clearTimeout(minuteur);humeur("neutre");bulle.textContent="Salut, moi c'est Kylli. T'as vu quelle vidéo ?";accueil();return;}
  const exacte=trouve(v);
- const debut=fiches.filter(f=>f.mots.some(m=>norm(m).startsWith(v)));
+ const debut=fiches.filter(f=>correspond(f,v));
  if(exacte){
   humeur("content");bulle.textContent="Trouvé ! Tiens, c'est pour toi.";
   noter(v,"trouve");
@@ -579,6 +697,9 @@ function chercher(valide){
  }else if(debut.length){
   clearTimeout(minuteur);humeur("neutre",true);bulle.textContent="Continue, je cherche…";
   accueil(debut,"Ça pourrait être…");
+ }else if(!etapesChargees){
+  // les vidéos du pilote ne sont pas encore arrivées : on ne conclut pas trop vite
+  humeur("neutre",true);bulle.textContent="Je cherche…";accueil();
  }else{
   const g=devine(v);
   if(g){
@@ -602,7 +723,7 @@ q.addEventListener("input",()=>{
 });
 $("form-recherche").addEventListener("submit",e=>{
  e.preventDefault();
- const v=norm(q.value), debut=fiches.filter(f=>f.mots.some(m=>norm(m).startsWith(v)));
+ const v=norm(q.value), debut=fiches.filter(f=>correspond(f,v));
  if(v&&!trouve(v)&&debut.length===1)q.value=cle(debut[0]);
  chercher(true);
 });
@@ -623,16 +744,26 @@ contenu.addEventListener("click",e=>{
  const mot=cle(courante);
  if(t.hasAttribute("data-lien")){stat(`${t.getAttribute("href").endsWith(".pdf")?"telechargement":"lien"}/${mot}`);return;}
  if(t.hasAttribute("data-copier")){
-  copier(courante.copie.texte).then(()=>{t.textContent="Copié !";t.classList.add("ok");stat(`copie/${mot}`,`Texte copié ${mot}`);})
-   .catch(()=>{const s=getSelection();s.selectAllChildren($("a-copier"));t.textContent="Texte sélectionné, copie-le";});
+  // le texte du bloc « à copier » de la fiche, ou la phrase d'une étape (data-cible)
+  const cible=$(t.dataset.cible||"a-copier");
+  copier(cible.textContent).then(()=>{t.textContent="Copié !";t.classList.add("ok");stat(`copie/${mot}`,`Texte copié ${mot}`);})
+   .catch(()=>{getSelection().selectAllChildren(cible);t.textContent="Texte sélectionné, copie-le";});
  }
  if(t.hasAttribute("data-partager")){
-  const url=`https://kylliannia.fr/#${mot}`, titre=courante.titre;
+  const url=`https://kylliannia.fr/#${encodeURIComponent(mot)}`, titre=contenu.querySelector(".fiche h2").textContent;
   stat(`partage/${mot}`,`Partage ${mot}`);
   if(navigator.share)navigator.share({title:titre,url}).catch(()=>{});
   else copier(url).then(()=>{t.textContent="Lien copié, colle-le où tu veux";}).catch(()=>{t.textContent=url;});
  }
 });
+
+// Qui clique sur « Suivre », et d'où (en-tête, bas de page, accueil ou fiche)
+document.addEventListener("click",e=>{
+ const a=e.target.closest&&e.target.closest("[data-suivre]");if(!a||!RESEAUX[a.dataset.suivre])return;
+ const ou=a.closest("header")?"entete":a.closest("footer")?"pied":courante?cle(courante):"accueil";
+ stat(`suivre/${a.dataset.suivre}/${ou}`,`Suivre sur ${RESEAUX[a.dataset.suivre].nom} (${ou})`);
+});
+$("derniere").addEventListener("click",e=>stat(`derniere/${e.currentTarget.getAttribute("href").slice(1)}`,"Raccourci dernière vidéo"));
 
 /* ============ ENVOI E-MAIL (Brevo) ============ */
 formulaire.addEventListener("submit",e=>{
@@ -653,12 +784,30 @@ formulaire.addEventListener("submit",e=>{
  }).catch(()=>{b.disabled=false;b.textContent="Je veux";etat.classList.add("ko");etat.textContent="L'envoi n'est pas passé. Vérifie ta connexion et réessaie.";});
 });
 
-depuisAdresse();
-if(new URLSearchParams(location.search).has("confirme")){
- humeur("content");bulle.textContent="C'est confirmé ! Tu recevras chaque nouvelle fiche.";
- stat("inscription/confirmee","Inscription confirmée");
+/* ============ DÉMARRAGE ============
+ La liste attend les étapes automatiques (moins de 0,2 s d'habitude, 1,2 s au plus) :
+ la dernière vidéo est en tête dès le premier affichage. */
+const CONFIRME=new URLSearchParams(location.search).has("confirme");
+const merci=()=>{humeur("content");bulle.textContent="C'est confirmé ! Tu recevras chaque nouvelle fiche.";};
+if(CONFIRME){
+ merci();stat("inscription/confirmee","Inscription confirmée");
  history.replaceState(null,"",location.pathname+location.hash);
 }
+const chargement=fetch("etapes.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[])
+ .then(L=>{if(Array.isArray(L))ajouterEtapes(L);}).catch(()=>{}).finally(()=>{etapesChargees=true;});
+let affiche=false;
+Promise.race([chargement,new Promise(r=>setTimeout(r,1200))]).then(()=>{
+ affiche=true;depuisAdresse();majDerniere();
+ if(CONFIRME&&!courante)merci();
+});
+// Étapes arrivées après le premier affichage (connexion lente) : on complète sans déranger la lecture
+chargement.then(()=>{
+ if(!affiche)return;
+ majDerniere();
+ if(courante||(document.activeElement===q&&q.value))return;
+ depuisAdresse();
+ if(CONFIRME&&!courante)merci();
+});
 </script>
 <script src="effets.js"></script>
 <script src="duo.js"></script>
