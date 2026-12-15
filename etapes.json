@@ -1,5 +1,48 @@
 [
  {
+  "numero": "004",
+  "titre": "1 outil IA gratuit pour chaque tâche",
+  "date": "2026-12-16",
+  "resume": "La tâche à gauche, l'outil gratuit qui la fait à droite. Tous ont une version gratuite, avec des limites.",
+  "etapes": [
+   {
+    "titre": "Écrire un mail → ChatGPT",
+    "detail": "Donne le contexte, le ton et ce que tu veux obtenir.",
+    "copier": "Écris un mail poli et court pour [but], à [personne]. Ton : [ton]. Pose-moi des questions s'il te manque une info."
+   },
+   {
+    "titre": "Réviser un cours → Gemini Notebook (ex-NotebookLM)",
+    "detail": "Ajoute ton cours comme source, puis demande des fiches ou un quiz. Gratuit avec des plafonds (environ 100 carnets, 50 sources par carnet)."
+   },
+   {
+    "titre": "Chercher avec les sources → Perplexity",
+    "detail": "Les recherches simples sont gratuites ; chaque réponse cite ses sources."
+   },
+   {
+    "titre": "Faire une présentation → Gamma",
+    "detail": "400 crédits offerts à l'inscription, qui ne se renouvellent pas : gratuit pour essayer."
+   },
+   {
+    "titre": "Un visuel pour Insta → Canva",
+    "detail": "Offre gratuite avec quelques outils IA."
+   },
+   {
+    "titre": "Traduire → DeepL",
+    "detail": "Traducteur web gratuit, avec une limite par traduction."
+   },
+   {
+    "titre": "Un site, du code, cette vidéo → Claude",
+    "detail": "Cette vidéo a été montée avec Claude."
+   }
+  ],
+  "limites": "Offres gratuites relevées le 14 décembre 2026 : elles changent souvent.",
+  "sources": [
+   "https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/",
+   "https://workspaceupdates.googleblog.com/2026/07/notebooklm-now-gemini-notebook.html",
+   "https://help.gamma.app/en/articles/7834324-how-do-ai-credits-work"
+  ]
+ },
+ {
   "numero": "005",
   "titre": "Tes factures se rangent seules (sans coder)",
   "date": "2026-12-15",
