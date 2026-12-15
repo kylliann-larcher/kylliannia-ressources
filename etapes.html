@@ -34,7 +34,7 @@ h1{font-size:30px;line-height:1.15;margin:18px 0 6px}h1 em{font-style:normal;col
 .vide{color:var(--gris)}
 </style></head>
 <body><div class="page">
-<header><a class="marque" href="./">Kyllian<b>IA</b></a><a class="lien" href="./">Les fiches</a></header>
+<header><a class="marque" href="./">Kylliann<b>IA</b></a><a class="lien" href="./">Les fiches</a></header>
 <h1>Les étapes de <em>chaque vidéo</em></h1>
 <p class="intro">La plus récente est en haut. Tout est vérifié le jour de la vidéo ; les offres gratuites changent, la date est indiquée.</p>
 <main id="liste"><p class="vide">Chargement…</p></main>
@@ -51,7 +51,7 @@ fetch("etapes.json", {cache: "no-store"}).then(r => r.json()).then(L => {
     ${v.resume ? `<p class="resume">${esc(v.resume)}</p>` : ""}
     <ol>${(v.etapes || []).map(e => `<li><b>${esc(e.titre)}</b>${e.detail ? esc(e.detail) : ""}${e.copier ? `<span class="copie">${esc(e.copier)}</span>` : ""}</li>`).join("")}</ol>
     ${v.limites ? `<p class="limites">${esc(v.limites)}</p>` : ""}
-    ${(v.sources || []).length ? `<p class="sources">Sources (${jour(v.date)}) : ${v.sources.map(u => `<a href="${esc(u)}" rel="noopener">${esc(u.replace(/^https?:\/\//, "").split("/")[0])}</a>`).join(" · ")}</p>` : ""}
+    ${(v.sources || []).length ? `<p class="sources">Sources (vérifiées le ${jour(v.verifie || v.date)}) : ${v.sources.map(u => `<a href="${esc(u)}" rel="noopener">${esc(u.replace(/^https?:\/\//, "").split("/")[0])}</a>`).join(" · ")}</p>` : ""}
   </article>`).join("");
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 }).catch(() => { document.getElementById("liste").innerHTML = '<p class="vide">La liste n’a pas pu se charger. Recharge la page.</p>'; });
