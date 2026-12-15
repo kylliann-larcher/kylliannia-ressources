@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KylliannIA · Les étapes de chaque vidéo</title>
+<meta name="description" content="Toutes les étapes des vidéos KylliannIA, la plus récente en haut : les outils, les réglages et les phrases à copier.">
+<meta property="og:title" content="KylliannIA · Les étapes de chaque vidéo">
+<meta property="og:description" content="Vu dans une vidéo ? Toutes les étapes sont ici, la plus récente en haut.">
+<meta property="og:image" content="https://kylliannia.fr/r/apercu.png">
+<meta name="theme-color" content="#0E1A3A">
+<link rel="canonical" href="https://kylliannia.fr/etapes.html">
+<link rel="icon" href="r/kylli.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#0E1A3A;--cercle:#16275A;--bleu:#2F6FED;--orange:#FF8A3D;--encre:#1B2A4A;--ecran:#E8F0FF;--gris:#A5B2D4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;font-weight:500;line-height:1.5;color:#fff;background:var(--nuit);min-height:100vh}
+body::before{content:"";position:fixed;border-radius:50%;background:var(--cercle);z-index:-1;opacity:.75;width:520px;height:520px;top:-200px;right:-220px}
+.page{max-width:760px;margin:0 auto;padding:0 18px 48px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.marque{font-weight:800;font-size:19px;text-decoration:none;color:#fff}.marque b{color:var(--orange)}
+.lien{font-size:14px;font-weight:700;color:#fff;text-decoration:none;border:2px solid var(--bleu);border-radius:30px;padding:6px 15px}
+h1{font-size:30px;line-height:1.15;margin:18px 0 6px}h1 em{font-style:normal;color:var(--orange)}
+.intro{color:var(--gris);margin:0 0 22px}
+.carte{background:var(--ecran);color:var(--encre);border-radius:18px;padding:20px 20px 16px;margin:0 0 18px;scroll-margin-top:16px}
+.carte .meta{font-size:13px;font-weight:700;color:#56637E;margin:0}
+.carte h2{font-size:22px;line-height:1.2;margin:4px 0 8px}
+.carte .resume{margin:0 0 12px}
+.carte ol{margin:0;padding-left:22px}.carte li{margin:0 0 10px}
+.carte li b{display:block}
+.carte .copie{display:block;background:#fff;border:2px dashed #B8C6E8;border-radius:10px;padding:8px 10px;margin-top:4px;font-size:14px;white-space:pre-wrap}
+.carte .limites{font-size:14px;color:#56637E;margin:10px 0 0}
+.carte .sources{font-size:12px;color:#56637E;margin:10px 0 0;word-break:break-word}
+.carte .sources a{color:#2F55B0}
+.vide{color:var(--gris)}
+</style></head>
+<body><div class="page">
+<header><a class="marque" href="./">Kyllian<b>IA</b></a><a class="lien" href="./">Les fiches</a></header>
+<h1>Les étapes de <em>chaque vidéo</em></h1>
+<p class="intro">La plus récente est en haut. Tout est vérifié le jour de la vidéo ; les offres gratuites changent, la date est indiquée.</p>
+<main id="liste"><p class="vide">Chargement…</p></main>
+</div>
+<script>
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const jour = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+fetch("etapes.json", {cache: "no-store"}).then(r => r.json()).then(L => {
+  const m = document.getElementById("liste");
+  if (!L.length) { m.innerHTML = '<p class="vide">Aucune vidéo pour l’instant.</p>'; return; }
+  m.innerHTML = L.map(v => `<article class="carte" id="v${esc(v.numero)}">
+    <p class="meta">Vidéo ${esc(v.numero)} · ${jour(v.date)}</p>
+    <h2>${esc(v.titre)}</h2>
+    ${v.resume ? `<p class="resume">${esc(v.resume)}</p>` : ""}
+    <ol>${(v.etapes || []).map(e => `<li><b>${esc(e.titre)}</b>${e.detail ? esc(e.detail) : ""}${e.copier ? `<span class="copie">${esc(e.copier)}</span>` : ""}</li>`).join("")}</ol>
+    ${v.limites ? `<p class="limites">${esc(v.limites)}</p>` : ""}
+    ${(v.sources || []).length ? `<p class="sources">Sources (${jour(v.date)}) : ${v.sources.map(u => `<a href="${esc(u)}" rel="noopener">${esc(u.replace(/^https?:\/\//, "").split("/")[0])}</a>`).join(" · ")}</p>` : ""}
+  </article>`).join("");
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+}).catch(() => { document.getElementById("liste").innerHTML = '<p class="vide">La liste n’a pas pu se charger. Recharge la page.</p>'; });
+</script>
+</body></html>
