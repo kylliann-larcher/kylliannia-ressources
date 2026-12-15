@@ -1,0 +1,30 @@
+[
+ {
+  "numero": "005",
+  "titre": "Tes factures se rangent seules (sans coder)",
+  "date": "2026-12-15",
+  "resume": "La règle : quand une facture arrive par mail, l'IA la lit, puis elle se range dans ton tableau. Outil : Make, l'offre gratuite suffit pour essayer.",
+  "etapes": [
+   {
+    "titre": "1. Le déclencheur : Gmail",
+    "detail": "Make surveille les mails qui ont une pièce jointe et le mot « facture »."
+   },
+   {
+    "titre": "2. L'IA lit la facture",
+    "detail": "Elle en sort le fournisseur, la date et le montant."
+   },
+   {
+    "titre": "3. Le tableau : Google Sheets",
+    "detail": "Chaque info va dans sa colonne."
+   },
+   {
+    "titre": "4. Le test, puis tu actives",
+    "detail": "Vérifie les premières factures à la main."
+   }
+  ],
+  "limites": "Offre gratuite de Make (relevé du 15 décembre 2026) : 1 000 crédits par mois, boîte vérifiée toutes les 15 minutes, fichiers de 5 Mo au plus. La fiche PDF complète est sur la page d'accueil.",
+  "sources": [
+   "https://www.make.com/en/pricing"
+  ]
+ }
+]
