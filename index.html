@@ -280,7 +280,7 @@ body.lecture .retour{display:block;max-width:680px;margin:0 auto 10px}
   <li><a class="carte" href="https://caroutremer.com" target="_blank" rel="noopener"><h4>CarOutremer</h4><p>Location de voitures entre particuliers en Outre-mer : recherche sur carte, réservation, messagerie.</p><span class="techno">React · TypeScript · Firebase</span></a></li>
   <li><a class="carte" href="https://github.com/kylliann-larcher/brain-template" target="_blank" rel="noopener"><h4>Un cerveau pour deux IA</h4><p>Une mémoire commune pour que Claude et ChatGPT travaillent sur les mêmes projets.</p><span class="techno">Python · Markdown · Agents IA</span></a></li>
   <li><div class="carte"><h4>Atelier-IA</h4><p>Six agents IA qui conçoivent, codent, testent et documentent un logiciel à partir d'une demande écrite.</p><span class="techno">Python · FastAPI · Redis</span></div></li>
-  <li><div class="carte"><h4>Vidéos montées par du code</h4><p>D'un script validé à une vidéo prête à publier : voix, animations et sous-titres.</p><span class="techno">Python · FFmpeg · HyperFrames</span></div></li>
+  <li><div class="carte"><h4>Vidéos montées par du code</h4><p>Kylli et Claudy en 3D qui dialoguent, les vrais écrans de l'outil, la voix et les sous-titres mot à mot : tout part d'un script validé.</p><span class="techno">Three.js · HyperFrames · FFmpeg</span></div></li>
  </ul>
 
  <div class="defile apparait">
@@ -288,7 +288,6 @@ body.lecture .retour{display:block;max-width:680px;margin:0 auto 10px}
  </div>
 
  <div class="contacts apparait">
-  <a href="https://portefolio-weld-six.vercel.app" target="_blank" rel="noopener">Voir mon portfolio</a>
   <a href="https://github.com/kylliann-larcher" target="_blank" rel="noopener">GitHub</a>
   <a href="https://www.linkedin.com/in/kylliann-larcher" target="_blank" rel="noopener">LinkedIn</a>
  </div>
@@ -312,7 +311,7 @@ const REGLAGES = {
  // Code GoatCounter. Vide = pas de statistiques.
  goatcounter: "kylliann",
  // Identifiant Instagram sans @. Vide = lien masqué.
- instagram: ""
+ instagram: "kylliannia"
 };
 
 /* ============ FICHES ============
@@ -327,10 +326,51 @@ const ICONES = {
  gomme:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h12"/><path d="M4.5 15.5 14 6a2 2 0 0 1 2.8 0l2.7 2.7a2 2 0 0 1 0 2.8L11 20H8.5l-4-4a.4.4 0 0 1 0-.5Z"/><path d="m9.5 10.5 5.5 5.5"/></svg>',
  piece:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8.8a4 4 0 1 0 0 6.4M7 11h5.5M7 13.5h5"/></svg>',
  tel:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/><path d="m15 4 5 5m0-5-5 5"/></svg>',
- mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>'
+ mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 8 8 6 8-6"/></svg>',
+ tableau:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M3 14.5h18M9.5 9v11"/></svg>',
+ outils:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><circle cx="17" cy="17" r="3.5"/></svg>'
 };
 
 const FICHES = [
+ {
+  // Vidéo 005 : à montrer (cachee:false) le jour où la vidéo est publiée, et revérifier l'offre gratuite de Make ce jour-là.
+  cachee:true,
+  mots:["FACTURES","FACTURE","MAKE","AUTOMATISATION","AUTOMATISER"],
+  date:"2026-12-16", icone:"tableau", couleur:"#DDF3E4",
+  titre:"Tes factures se rangent seules dans ton tableau",
+  resume:"Ta première automatisation, sans coder : la facture arrive, l'IA la lit, la ligne se remplit.",
+  texte:"Une automatisation, c'est une règle : quand il se passe ça, fais ça. Ici, quand une facture arrive dans Gmail, l'IA de Make lit le fournisseur, la date et le montant, puis les range dans Google Sheets.",
+  etapes:[
+   ["Le déclencheur","Dans Make, connecte Gmail et filtre les mails avec une pièce jointe et le mot « facture »."],
+   ["L'IA lit la facture","Ajoute le module d'IA de Make et demande-lui trois choses : le fournisseur, la date, le montant."],
+   ["Le tableau","Connecte Google Sheets et range chaque info dans sa colonne."],
+   ["Le test, puis ON","Envoie-toi une facture, lance le scénario, vérifie la ligne. Puis active-le."]
+  ],
+  savoir:[
+   "L'offre gratuite de Make suffit pour essayer : elle vérifie ta boîte toutes les 15 minutes, avec un nombre de crédits limité par mois.",
+   "Vérifie les premières factures à la main : l'IA peut se tromper sur une photo floue.",
+   "Le même schéma marche pour tes devis ou tes notes de frais."
+  ],
+  liens:[["Les tarifs de Make","https://www.make.com/en/pricing"]]
+ },
+ {
+  // Vidéo 004 : à montrer (cachee:false) le jour où la vidéo est publiée.
+  cachee:true,
+  mots:["OUTILS","OUTIL","LISTE"],
+  date:"2026-12-15", icone:"outils", couleur:"#FFF0C2",
+  titre:"1 outil IA pour chaque tâche",
+  resume:"Mail, révisions, recherche, présentation, visuel, traduction, code : le bon outil pour chacun.",
+  texte:"Tous ces outils ont une version gratuite, avec des limites. Commence par celui qui correspond à ta tâche du jour.",
+  etapes:[
+   ["Écrire un mail","ChatGPT."],
+   ["Réviser un cours","Gemini Notebook (ex-NotebookLM)."],
+   ["Chercher avec les sources","Perplexity."],
+   ["Faire une présentation","Gamma."],
+   ["Un visuel pour Insta","Canva."],
+   ["Traduire","DeepL."],
+   ["Coder un site","Claude."]
+  ]
+ },
  {
   mots:["CERVEAU","BRAIN","MEMOIRE","GUIDE"],
   date:"2026-12-11", icone:"dossier", couleur:"#E6DBFF",

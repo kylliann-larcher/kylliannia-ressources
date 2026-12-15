@@ -1,42 +1,49 @@
-/* ============ Kylli et Claude ============
+/* ============ Kylli et Claudy ============
  1. En haut de page, ils discutent (ils se taisent dès qu'on utilise le site).
- 2. Quand on descend, ils quittent le haut et suivent la personne : ils sautent
-    de carte en carte, s'y accoudent, font des allers-retours derrière.
- Il n'y a jamais qu'un seul Kylli et un seul Claude à l'écran.
- Les répliques se modifient juste ci-dessous. "k" = Kylli, "c" = Claude. */
+ 2. Quand on descend, ils suivent la personne et s'accoudent au formulaire, à la démo
+    et aux projets. Jamais sur les fiches des vidéos (demande de Kylliann, 2026-12-15).
+ Il n'y a jamais qu'un seul Kylli et un seul Claudy à l'écran.
+ Les répliques se modifient juste ci-dessous. "k" = Kylli, "c" = Claudy (éclat orange à lunettes, comme dans les vidéos). */
 (()=>{
 const DISCUSSIONS=[
- [["k","Salut Claude ! Tu fais quoi ?"],["c","Je relis le code du site."],["k","T'as trouvé une faute ?"],["c","Une seule. C'était la tienne."]],
+ [["k","Salut Claudy ! Tu fais quoi ?"],["c","Je relis le code du site."],["k","T'as trouvé une faute ?"],["c","Une seule. C'était la tienne."]],
  [["c","C'est quoi, la fiche du moment ?"],["k","Retrouver de l'argent oublié !"],["c","T'en as trouvé ?"],["k","0 €. Je suis un robot."]],
  [["k","Un faux conseiller m'appelle !"],["c","Raccroche. Et rappelle le numéro au dos de ta carte."],["k","J'ai pas de carte."],["c","Alors raccroche encore plus vite."]],
  [["c","Qui nous a codés, déjà ?"],["k","Kylliann. Descends, il a mis une démo !"]]
 ];
-// Ce qu'ils disent quand ils se posent sur une carte (par mot-clé de fiche, puis par endroit)
+
+// Ce qu'ils disent quand ils se posent quelque part (jamais sur les fiches des vidéos)
 const REPLIQUES={
- BANQUE:[["k","Celle-là, envoie-la à tes parents."],["c","Surtout s'ils décrochent toujours."]],
- ARGENT:[["k","T'as peut-être de l'argent qui dort !"],["c","Ça vaut le coup de regarder."]],
- EFFACE:[["k","On efface tes photos de 2012 ?"],["c","S'il te plaît. Oui."]],
- MAIL:[["k","20 prompts, cadeau !"],["c","J'en reconnais quelques-uns."]],
- fiche:[["k","Bonne lecture !"],["c","Je garde la page."]],
  inscription:[["k","Laisse ton mail !"],["c","Promis, il écrit pas souvent."]],
  demo:[["k","Touche la carte, ajoute une ville !"],["c","Regarde ça se démêler."]],
  projet:[["k","Il a codé ça aussi."],["c","J'ai vu le code. Ça tient."]],
  autre:[["k","Celle-là est bien."],["c","Je confirme."]]
 };
 const SEULS={k:["Coucou !","Tu me suis ?","Je te quitte plus."],c:["Salut !","Je réfléchis…","Joli doigt."]};
-
 const calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const SALUT="Salut, moi c'est Kylli. T'as vu quelle vidéo ?";
-const CLAUDE=`<svg viewBox="0 0 120 92" aria-hidden="true" shape-rendering="crispEdges">
- <g fill="#C4654A"><rect class="pa" x="27" y="62" width="10" height="28"/><rect class="pb" x="43" y="62" width="10" height="28"/><rect class="pa" x="67" y="62" width="10" height="28"/><rect class="pb" x="83" y="62" width="10" height="28"/></g>
- <g fill="#D97757"><rect x="19" y="12" width="82" height="56"/><rect x="4" y="34" width="15" height="16"/><rect class="signe" x="101" y="34" width="15" height="16"/></g>
- <g class="regard" fill="#1B1B1B"><rect x="36" y="26" width="9" height="15"/><rect x="75" y="26" width="9" height="15"/></g>
+const CLAUDE=`<svg viewBox="0 0 120 120" aria-hidden="true">
+ <g class="rayons" fill="none" stroke-linecap="round" stroke-width="15">
+  <path stroke="#C0613F" transform="translate(0 2)" d="M61.0 38.0L61.9 14.5M46.8 42.0L36.6 26.5M39.7 49.2L21.2 37.5M36.0 63.4L18.6 64.5M38.8 73.2L17.5 84.3M49.3 83.5L40.7 100.6M59.0 86.0L58.2 107.3M73.2 82.0L83.1 97.0M80.3 74.8L99.7 87.1M84.0 60.6L103.6 59.4M81.2 50.8L99.6 41.2M70.7 40.5L78.3 25.4"/>
+  <path stroke="#D97757" d="M61.0 38.0L61.9 14.5M46.8 42.0L36.6 26.5M39.7 49.2L21.2 37.5M36.0 63.4L18.6 64.5M38.8 73.2L17.5 84.3M49.3 83.5L40.7 100.6M59.0 86.0L58.2 107.3M73.2 82.0L83.1 97.0M80.3 74.8L99.7 87.1M84.0 60.6L103.6 59.4M81.2 50.8L99.6 41.2M70.7 40.5L78.3 25.4"/>
+ </g>
+ <ellipse cx="60" cy="64" rx="31" ry="29" fill="#C0613F"/>
+ <ellipse cx="60" cy="62" rx="31" ry="29" fill="#D97757"/>
+ <ellipse cx="49" cy="46" rx="9" ry="4" fill="#fff" opacity=".22" transform="rotate(-20 49 46)"/>
+ <g fill="#FFAA8C" opacity=".6"><ellipse cx="37" cy="71" rx="5" ry="2.6"/><ellipse cx="83" cy="71" rx="5" ry="2.6"/></g>
+ <g class="regard" fill="#16234A"><path d="M43.4 58.6a3.6 4.4 0 0 0 7.2 0Z"/><path d="M69.4 58.6a3.6 4.4 0 0 0 7.2 0Z"/></g>
+ <g fill="none" stroke="#16234A" stroke-linecap="round">
+  <path stroke-width="1.8" d="M43 58.4Q47 57.4 51 58.4M69 58.4Q73 57.4 77 58.4"/>
+  <path stroke-width="2" d="M67 49.5Q73 47 78.5 49.3"/>
+  <path class="sourire" stroke-width="2.6" d="M53 74Q61 78.5 68.5 71"/>
+ </g>
+ <g fill="none" stroke="#1B2A4A" stroke-width="3"><circle cx="47" cy="59" r="10.5"/><circle cx="73" cy="59" r="10.5"/><path d="M57.5 58Q60 55.5 62.5 58"/></g>
 </svg>`;
 
 /* ---------- 1. La discussion en haut de page ---------- */
 const invite=document.createElement("button");
-invite.type="button";invite.className="claude claude-hero";invite.setAttribute("aria-label","Claude");invite.innerHTML=CLAUDE;
+invite.type="button";invite.className="claude claude-hero";invite.setAttribute("aria-label","Claudy");invite.innerHTML=CLAUDE;
 document.querySelector(".mascotte").append(invite);
 
 let silence=Date.now()+(bulle.textContent.includes("confirmé")?9000:2600);
@@ -83,7 +90,7 @@ kylli.addEventListener("click",()=>{silence=Date.now()+5000;taire();});
 formulaire.addEventListener("submit",()=>{silence=Date.now()+9000;taire();});
 invite.addEventListener("click",async()=>{
  silence=Date.now()+5000;parlant=false;
- const texte="Moi c'est Claude. J'ai donné un coup de main pour ce site.";
+ const texte="Moi c'est Claudy. J'ai donné un coup de main pour ce site.";
  dire("c",texte);
  await pause(3200);
  if(bulle.textContent===texte)saluer();
@@ -104,14 +111,15 @@ document.body.append(suite);
 const dit=suite.querySelector(".dit");
 
 // Les cartes sur lesquelles ils peuvent se poser
-const SUPPORTS="#contenu .grille a,#contenu .fiche,#inscription,#coulisses .demo,#coulisses .projets .carte";
-const RAPPORT={k:.981,c:.767}; // hauteur / largeur des dessins
+// Pas les fiches des vidéos (liste et fiche ouverte) : seulement le reste de la page
+const SUPPORTS="#inscription,#coulisses .demo,#coulisses .projets .carte";
+const RAPPORT={k:.981,c:1}; // hauteur / largeur des dessins
 function creer(qui){
  const el=suite.querySelector(".cp-"+qui);
  return {qui,el,fond:el.querySelector(".fond"),pas:el.querySelector(".pas"),mains:el.querySelector(".mains"),dessin:el.querySelector("svg"),x:0,y:0,l:60,arrive:false};
 }
 const K=creer("k"), C=creer("c"), DUO=[K,C];
-const largeur=qui=>innerWidth<600?(qui==="k"?62:48):(qui==="k"?80:64);
+const largeur=qui=>innerWidth<600?(qui==="k"?62:56):(qui==="k"?80:72);
 
 let mode="maison", carte=null, dehors=false;
 let part=.85, but=.85, etat="debout", echeance=0, tours=0, jeton=0, parleur=null;
@@ -149,7 +157,7 @@ function viser(a){
 
 function poses(enfonce,accoude){
  for(const a of DUO){
-  a.fond.style.translate=`0 ${enfonce}%`;
+  a.fond.style.translate=`0 ${a.qui==="c"?enfonce*.7:enfonce}%`; // Claudy s'enfonce moins : son visage reste au-dessus du bord
   a.mains.classList.toggle("la",accoude);
   a.dessin.classList.toggle("content",accoude);
  }
@@ -172,7 +180,7 @@ function placerBulle(){
  dit.style.left=gauche+"px";dit.style.top=Math.max(6,parleur.y-h-4)+"px";
  dit.style.setProperty("--queue",Math.max(14,Math.min(l-14,centre-gauche))+"px");
 }
-const endroit=el=>el.matches(".grille a")?el.querySelector(".etiquette").textContent:el.matches(".fiche")?"fiche":el.id==="inscription"?"inscription":el.matches(".demo")?"demo":"projet";
+const endroit=el=>el.id==="inscription"?"inscription":el.matches(".demo")?"demo":"projet";
 async function causer(){
  const ou=endroit(carte);
  if(Date.now()-(dejaDit[ou]||0)<15000)return;
@@ -201,22 +209,20 @@ function changer(choix){
  suite.classList.toggle("coin",mode==="coin");
 }
 
-// Une fois posés : accoudés, puis un aller-retour, ou un plongeon derrière la carte
+// Une fois posés : accoudés, et de temps en temps un petit aller-retour sur la carte
 function vivre(t,dt){
  if(mode!=="carte"||!K.arrive)return;
  if(!echeance){echeance=t+200;causer();return;}
  if(etat==="marche"){
   const pas=dt*.07/Math.max(80,carte.offsetWidth-K.l-20);
-  if(Math.abs(but-part)<=pas){part=but;accouder();echeance=t+4200;}
+  if(Math.abs(but-part)<=pas){part=but;accouder();echeance=t+9000;}
   else part+=Math.sign(but-part)*pas;
   return;
  }
  if(t<echeance)return;
- if(etat==="debout"){accouder();echeance=t+4200;return;}
+ if(etat==="debout"){accouder();echeance=t+9000;return;}
  but=part>.7?.42+Math.random()*.14:.82+Math.random()*.16;
- if(etat==="cache"){part=but;accouder();echeance=t+4200;return;}
- if(++tours%2){poses(14,false);marcher(true);etat="marche";}
- else{etat="cache";poses(110,false);echeance=t+800;}
+ poses(14,false);marcher(true);etat="marche";
 }
 
 function deplacer(a,dt){
