@@ -73,7 +73,7 @@ footer a{color:#fff;font-weight:700}
 </div>
 <script>
 /* Les vidéos viennent de etapes.json, complété par le pilote à chaque publication (publier_etapes.py).
-   Une vidéo s'affiche à partir de 18 h le jour de sa date (champ "heure" pour une autre heure). */
+   Une vidéo s'affiche le jour de sa date à son heure de publication (champ "heure", 18:00 sinon). */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const jour = d => new Date(d + "T12:00:00").toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
 const sansNumero = t => String(t ?? "").replace(/^\s*\d+\s*[.)]\s*/, "");
@@ -110,8 +110,9 @@ const ORDRE = VIENT_DE === "instagram" ? ["instagram", "tiktok"] : ["tiktok", "i
   const t = document.getElementById("suivre-tete"), k = ORDRE[0];
   t.href = RESEAUX[k].url; t.dataset.suivre = k; t.querySelector(".nom").textContent = RESEAUX[k].nom;
 }
+let HEURE_PUB = 18; // l'heure de la vidéo la plus récente : c'est la promesse du bloc « Suivre »
 const suivre = () => `<aside class="suivre-bloc" aria-label="Suivre KylliannIA">
-  <h2>Une astuce IA gratuite <em>chaque soir à 18 h</em></h2>
+  <h2>Une astuce IA gratuite <em>${HEURE_PUB >= 18 ? "chaque soir" : "chaque jour"} à ${HEURE_PUB} h</em></h2>
   <p>Kylli et Claudy te la montrent en 30 secondes.</p>
   <div class="boutons">${ORDRE.map(k => `<a data-suivre="${k}" href="${RESEAUX[k].url}" target="_blank" rel="noopener">${RESEAUX[k].icone}Suivre sur ${RESEAUX[k].nom}</a>`).join("")}</div>
 </aside>`;
@@ -131,7 +132,10 @@ const carte = v => {
 
 fetch("etapes.json", {cache: "no-cache"}).then(r => r.json()).then(L => {
   const m = document.getElementById("liste"), maintenant = Date.now();
-  L = (Array.isArray(L) ? L : []).filter(v => v && /^\d{3}$/.test(v.numero) && /^\d{4}-\d{2}-\d{2}$/.test(v.date) && !(sortie(v) > maintenant));
+  L = (Array.isArray(L) ? L : []).filter(v => v && /^\d{3}$/.test(v.numero) && /^\d{4}-\d{2}-\d{2}$/.test(v.date));
+  const recente = L.slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+  if (recente && /^\d{2}:\d{2}$/.test(recente.heure)) HEURE_PUB = parseInt(recente.heure, 10);
+  L = L.filter(v => !(sortie(v) > maintenant));
   if (!L.length) { m.innerHTML = '<p class="vide">Aucune vidéo pour l’instant.</p>' + suivre(); return; }
   // le bloc « suivre » juste après la vidéo la plus récente, celle qu'on vient de voir
   m.innerHTML = L.map((v, i) => carte(v) + (i === 0 ? suivre() : "")).join("");

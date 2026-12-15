@@ -514,12 +514,15 @@ const correspond=(f,v)=>f.mots.concat(f.outils||[]).some(m=>norm(m).startsWith(v
 
 /* ============ ÉTAPES AUTOMATIQUES ============
  Chaque vidéo du pilote ajoute ses étapes à etapes.json (publier_etapes.py). Elles deviennent ici
- des fiches, visibles à partir de 18 h le jour de leur date (l'heure où la vidéo sort ; champ
- "heure" pour une autre heure). Mot-clé : le premier de "mots" encore libre, sinon V + numéro.
+ des fiches, visibles le jour de leur date à leur heure de publication (champ "heure", repris du
+ créneau programmé ; 18:00 sinon). Mot-clé : le premier de "mots" encore libre, sinon V + numéro.
  Les mots déjà pris par une fiche plus ancienne lui restent : un vieux lien ne change pas de fiche. */
 const COULEURS=["#E6DBFF","#FFE3C7","#D6E4FF","#DDF3E4","#FFF0C2","#FFD9D9"];
 let etapesChargees=false;
+let HEURE_PUB=18; // l'heure de la vidéo la plus récente : c'est la promesse du bloc « Suivre »
 function ajouterEtapes(L){
+ const recente=L.filter(v=>v&&/^\d{4}-\d{2}-\d{2}$/.test(v.date)).sort((a,b)=>b.date.localeCompare(a.date))[0];
+ if(recente&&/^\d{2}:\d{2}$/.test(recente.heure))HEURE_PUB=parseInt(recente.heure,10);
  const deja=new Set(fiches.map(f=>f.video).filter(Boolean));
  const pris=new Set(fiches.flatMap(f=>f.mots.map(norm)));
  const lien=u=>/^https:\/\/[^\s"<>]+$/i.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.slice(8).split("/")[0])}</a>`:"";
@@ -561,7 +564,7 @@ const VIENT_DE=(()=>{
 const ORDRE=(VIENT_DE==="instagram"?["instagram","tiktok"]:["tiktok","instagram"]).filter(k=>RESEAUX[k].url);
 function blocSuivre(){
  return `<aside class="suivre-bloc" aria-label="Suivre KylliannIA">
-  <h2>Une astuce IA gratuite <em>chaque soir à 18 h</em></h2>
+  <h2>Une astuce IA gratuite <em>${HEURE_PUB>=18?"chaque soir":"chaque jour"} à ${HEURE_PUB} h</em></h2>
   <p>Kylli et Claudy te la montrent en 30 secondes.</p>
   <div class="boutons">${ORDRE.map((k,i)=>`<a class="btn${i?" secondaire":""}" data-suivre="${k}" href="${RESEAUX[k].url}" target="_blank" rel="noopener">${ICONES[k]}Suivre sur ${RESEAUX[k].nom}</a>`).join("")}</div>
  </aside>`;
