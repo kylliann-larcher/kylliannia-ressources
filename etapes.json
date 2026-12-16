@@ -1,5 +1,47 @@
 [
  {
+  "numero": "006",
+  "titre": "Ce que ChatGPT sait sur toi (et comment l'effacer)",
+  "mots": [
+   "CHATGPT",
+   "MEMOIRE",
+   "VIEPRIVEE"
+  ],
+  "date": "2026-12-17",
+  "verifie": "2026-12-16",
+  "resume": "ChatGPT garde des souvenirs sur toi et, par défaut, tes chats servent à l'entraîner. Cinq réglages pour voir, effacer et limiter.",
+  "etapes": [
+   {
+    "titre": "Ce qu'il sait → demande-lui",
+    "detail": "Dans un chat normal, pose-lui la question : il te répond avec ce qu'il a retenu.",
+    "copier": "Qu'est-ce que tu retiens sur moi ?"
+   },
+   {
+    "titre": "La liste complète → Mémoire",
+    "detail": "Paramètres > Personnalisation > Mémoire. Selon la version, tu vois « Résumé de la mémoire », « Gérer » ou « Souvenirs enregistrés »."
+   },
+   {
+    "titre": "En effacer un → Supprimer",
+    "detail": "Dans cette liste, supprime les souvenirs un par un. Pour tout arrêter : « Supprimer et désactiver la mémoire »."
+   },
+   {
+    "titre": "Il apprend de toi → à désactiver",
+    "detail": "Paramètres > Contrôles des données > désactive « Améliorer le modèle pour tous ». L'option est activée par défaut sur les comptes personnels gratuits, Plus et Pro."
+   },
+   {
+    "titre": "Question gênante → chat éphémère",
+    "detail": "Ouvre un nouveau chat et choisis « Éphémère » : il ne va ni dans l'historique ni dans la mémoire, et ne sert pas à l'entraînement."
+   }
+  ],
+  "limites": "OpenAI peut garder une copie d'un chat éphémère jusqu'à 30 jours pour la sécurité, et les journaux d'un souvenir supprimé jusqu'à 30 jours. Les noms des réglages varient selon la version, le forfait et la région.",
+  "sources": [
+   "https://help.openai.com/fr-fr/articles/8590148",
+   "https://help.openai.com/fr-fr/articles/7730893",
+   "https://help.openai.com/fr-fr/articles/8914046"
+  ],
+  "heure": "18:00"
+ },
+ {
   "numero": "004",
   "titre": "1 outil IA gratuit pour chaque tâche",
   "mots": [
