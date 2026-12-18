@@ -1,5 +1,46 @@
 [
  {
+  "numero": "007",
+  "titre": "Ta voix peut être clonée : 5 réflexes",
+  "mots": [
+   "VOIX",
+   "ARNAQUE",
+   "FAMILLE"
+  ],
+  "date": "2026-12-18",
+  "resume": "Des escrocs imitent la voix d'un proche pour réclamer de l'argent. Voici quoi faire avant, pendant et après l'appel.",
+  "etapes": [
+   {
+    "titre": "Choisissez une phrase secrète en famille",
+    "detail": "Elle sert à confirmer qui parle quand une voix familière demande de l'argent en urgence. Décidez-la de vive voix.",
+    "copier": "On choisit une phrase secrète ? On se la dit ce soir, de vive voix."
+   },
+   {
+    "titre": "Au moindre doute, raccroche",
+    "detail": "Demande la phrase. Les escrocs créent exprès un sentiment d'urgence : prends le temps de vérifier."
+   },
+   {
+    "titre": "Rappelle sur le numéro enregistré",
+    "detail": "Appelle toi-même la personne avec le numéro déjà dans tes contacts, jamais celui donné pendant l'appel."
+   },
+   {
+    "titre": "Passe tes comptes en privé",
+    "detail": "Les escrocs récupèrent des enregistrements de voix sur les réseaux sociaux."
+   },
+   {
+    "titre": "Déjà payé ? Ta banque, puis la police",
+    "detail": "Préviens aussitôt ta banque par ses canaux officiels : elle étudie si le paiement peut être gelé. Puis signale l'arnaque à la police."
+   }
+  ],
+  "limites": "Aucun réflexe ne protège à 100 %. Une voix clonée peut sembler très naturelle : vérifie toujours par un autre moyen.",
+  "sources": [
+   "https://www.masecurite.interieur.gouv.fr/fr/fiches-pratiques/numerique/arnaques-utilisant-intelligence-artificielle-ia",
+   "https://eba.europa.eu/sites/default/files/2026-01/fa63af9a-bafd-4821-baee-48c7c8fb6490/Online%20financial%20frauds%20and%20scams%20in%20an%20AI%20world_FR.pdf"
+  ],
+  "verifie": "2026-12-18",
+  "heure": "18:00"
+ },
+ {
   "numero": "006",
   "titre": "Ce que ChatGPT sait sur toi (et comment l'effacer)",
   "mots": [
