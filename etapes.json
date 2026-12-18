@@ -1,7 +1,7 @@
 [
  {
   "numero": "007",
-  "titre": "Ta mère t'appelle ? C'est peut-être une IA : 3 réflexes",
+  "titre": "Une IA peut copier ta voix : choisissez un code en famille",
   "mots": [
    "VOIX",
    "ARNAQUE",
@@ -11,17 +11,17 @@
   "resume": "Des escrocs copient la voix d'un proche avec une IA pour réclamer de l'argent en urgence. Voici quoi faire.",
   "etapes": [
    {
-    "titre": "Raccroche",
-    "detail": "Même si la voix est parfaite : les escrocs créent exprès un sentiment d'urgence. Au moindre doute, mets fin à l'appel."
+    "titre": "Choisissez un code secret en famille",
+    "detail": "Un mot ou une phrase que seuls vous connaissez. Il sert à confirmer qui parle quand une voix familière réclame de l'argent en urgence. Décidez-le de vive voix.",
+    "copier": "On se choisit un code secret ? On se le dit ce soir, de vive voix."
    },
    {
-    "titre": "Rappelle sur le numéro enregistré",
-    "detail": "Appelle toi-même la personne avec le numéro déjà dans tes contacts, jamais celui donné pendant l'appel."
+    "titre": "En cas de doute, demande le code",
+    "detail": "Même si la voix est parfaite : les escrocs créent exprès un sentiment d'urgence."
    },
    {
-    "titre": "Choisissez une phrase secrète en famille",
-    "detail": "Elle sert à confirmer qui parle quand une voix familière demande de l'argent en urgence. Décidez-la de vive voix.",
-    "copier": "On choisit une phrase secrète ? On se la dit ce soir, de vive voix."
+    "titre": "Pas de code ? Raccroche et rappelle",
+    "detail": "Rappelle toi-même la personne avec le numéro déjà dans tes contacts, jamais celui donné pendant l'appel."
    },
    {
     "titre": "Passe tes comptes en privé",
