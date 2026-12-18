@@ -1,27 +1,27 @@
 [
  {
   "numero": "007",
-  "titre": "Ta voix peut être clonée : 5 réflexes",
+  "titre": "Ta mère t'appelle ? C'est peut-être une IA : 3 réflexes",
   "mots": [
    "VOIX",
    "ARNAQUE",
    "FAMILLE"
   ],
   "date": "2026-12-18",
-  "resume": "Des escrocs imitent la voix d'un proche pour réclamer de l'argent. Voici quoi faire avant, pendant et après l'appel.",
+  "resume": "Des escrocs copient la voix d'un proche avec une IA pour réclamer de l'argent en urgence. Voici quoi faire.",
   "etapes": [
    {
-    "titre": "Choisissez une phrase secrète en famille",
-    "detail": "Elle sert à confirmer qui parle quand une voix familière demande de l'argent en urgence. Décidez-la de vive voix.",
-    "copier": "On choisit une phrase secrète ? On se la dit ce soir, de vive voix."
-   },
-   {
-    "titre": "Au moindre doute, raccroche",
-    "detail": "Demande la phrase. Les escrocs créent exprès un sentiment d'urgence : prends le temps de vérifier."
+    "titre": "Raccroche",
+    "detail": "Même si la voix est parfaite : les escrocs créent exprès un sentiment d'urgence. Au moindre doute, mets fin à l'appel."
    },
    {
     "titre": "Rappelle sur le numéro enregistré",
     "detail": "Appelle toi-même la personne avec le numéro déjà dans tes contacts, jamais celui donné pendant l'appel."
+   },
+   {
+    "titre": "Choisissez une phrase secrète en famille",
+    "detail": "Elle sert à confirmer qui parle quand une voix familière demande de l'argent en urgence. Décidez-la de vive voix.",
+    "copier": "On choisit une phrase secrète ? On se la dit ce soir, de vive voix."
    },
    {
     "titre": "Passe tes comptes en privé",
