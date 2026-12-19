@@ -1,5 +1,42 @@
 [
  {
+  "numero": "008",
+  "titre": "Les codes cachés du téléphone pour ta vie privée",
+  "mots": [
+   "CODES",
+   "TELEPHONE",
+   "IMEI"
+  ],
+  "date": "2026-12-19",
+  "resume": "Deux codes à composer et un réglage iPhone pour garder la main sur ton numéro et tes appels.",
+  "etapes": [
+   {
+    "titre": "Affiche l'IMEI de ton téléphone",
+    "detail": "Sur Samsung, ouvre l'appli Téléphone et saisis le code. Autre chemin : Paramètres, À propos du téléphone. Sur iPhone : ton compte Apple, section Appareils.",
+    "copier": "*#06#"
+   },
+   {
+    "titre": "Masque ton numéro pour un appel",
+    "detail": "Ajoute le code devant le numéro que tu veux joindre : ton numéro est masqué pour cet appel seulement. Pour tous les appels sur Android : « Affichage de l'ID appelant » dans les paramètres.",
+    "copier": "#31#"
+   },
+   {
+    "titre": "Vérifie que tes appels ne sont pas renvoyés",
+    "detail": "Sur iPhone : Réglages, Apps, Téléphone, Renvoi d'appel. Un curseur vert veut dire que le renvoi est activé et le numéro de destination s'affiche. Désactive-le si ce n'est pas toi."
+   }
+  ],
+  "limites": "Les codes peuvent varier selon le téléphone et l'opérateur : vérifie sur sa page d'aide. L'option Renvoi d'appel peut être absente de ton iPhone : contacte alors ton opérateur.",
+  "sources": [
+   "https://www.samsung.com/ca_fr/support/mobile-devices/telephone-galaxy-imei/",
+   "https://support.apple.com/fr-afri/108037",
+   "https://www.samsung.com/fr/support/mobile-devices/comment-masquer-mon-numero-lorsque-j-appelle-avec-mon-smartphone",
+   "https://assistance.free.fr/articles/1979",
+   "https://support.apple.com/fr-afri/guide/personal-safety/review-forwarding-settings-ips07e9f4def/web"
+  ],
+  "verifie": "2026-12-19",
+  "heure": "18:00"
+ },
+ {
   "numero": "007",
   "titre": "Une IA peut copier ta voix : choisissez un code en famille",
   "mots": [
