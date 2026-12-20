@@ -1,5 +1,41 @@
 [
  {
+  "numero": "009",
+  "titre": "Arrête l'IA d'apprendre de toi",
+  "mots": [
+   "ENTRAINEMENT",
+   "CHATGPT",
+   "CLAUDE"
+  ],
+  "date": "2026-12-20",
+  "verifie": "2026-12-20",
+  "resume": "Par défaut, ChatGPT peut utiliser tes conversations pour entraîner ses modèles. Voici les réglages à couper sur ChatGPT, Claude et Gemini.",
+  "etapes": [
+   {
+    "titre": "ChatGPT : ouvre Contrôles des données",
+    "detail": "Sur le web : ton profil, puis Paramètres, puis Contrôles des données. Sur mobile : barre latérale, ton icône de profil, Paramètres, Contrôles des données."
+   },
+   {
+    "titre": "ChatGPT : désactive « Améliorer le modèle pour tous »",
+    "detail": "Pour les espaces personnels Free, Plus et Pro, le partage est activé par défaut. Une fois désactivé, tes conversations restent dans l'historique et ne servent plus à entraîner les modèles, sauf si tu envoies un commentaire (pouce levé ou baissé)."
+   },
+   {
+    "titre": "Claude : Paramètres, Confidentialité",
+    "detail": "Clique sur ton nom, puis Paramètres, puis Confidentialité, et désactive « Aider à améliorer nos modèles d'IA ». Les nouvelles conversations ne servent plus à l'entraînement futur ; les données déjà utilisées dans des modèles déjà entraînés n'en sont pas retirées."
+   },
+   {
+    "titre": "Gemini : désactive l'Historique",
+    "detail": "Le réglage s'appelle désormais « Historique ». Désactivé, Google n'utilise pas tes discussions suivantes pour entraîner ses modèles (sans commentaire envoyé) et les conserve environ deux mois."
+   }
+  ],
+  "limites": "Les menus peuvent changer selon l'application et l'offre. Les conversations passées en revue par des humains ou liées à un commentaire peuvent être gardées plus longtemps. Le CV de la vidéo est un exemple inventé.",
+  "sources": [
+   "https://help.openai.com/fr-fr/articles/7730893",
+   "https://privacy.claude.com/fr/articles/12109829",
+   "https://support.google.com/gemini/answer/13594961?hl=fr"
+  ]
+ },
+ {
   "numero": "008",
   "titre": "Les codes cachés du téléphone pour ta vie privée",
   "mots": [
