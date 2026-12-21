@@ -1,5 +1,42 @@
 [
  {
+  "numero": "010",
+  "titre": "Repérer une image faite par IA",
+  "mots": [
+   "IMAGEIA",
+   "GEMINI"
+  ],
+  "date": "2026-12-21",
+  "verifie": "2026-12-21",
+  "resume": "Une image qui circule est-elle vraie ? Trois vérifications : demander à Gemini, ouvrir « À propos de cette image » depuis Lens, puis contrôler la source avant de partager.",
+  "etapes": [
+   {
+    "titre": "Gemini : ajoute l'image",
+    "detail": "Sur gemini.google.com, connecté à ton compte Google : « Ajouter des fichiers », puis « Importer des fichiers ». Pour une capture d'écran, recadre au plus près de l'image et n'importe pas de montage de plusieurs images.",
+    "copier": "Ce contenu a-t-il été généré par l'IA ?"
+   },
+   {
+    "titre": "Comprends ce que Gemini cherche",
+    "detail": "Il cherche le filigrane invisible SynthID. Il ne reconnaît que les contenus faits ou modifiés avec l'IA de Google : sans filigrane trouvé, l'image peut venir d'une autre IA."
+   },
+   {
+    "titre": "Lens : « À propos de cette image »",
+    "detail": "Dans l'appli Google, appuie sur l'icône Lens, choisis l'image, puis ouvre l'onglet « À propos de cette image » (page Google de 2024 : l'écran peut avoir évolué)."
+   },
+   {
+    "titre": "Vérifie la source avant de partager",
+    "detail": "La CNIL rappelle qu'il peut être difficile de reconnaître un hypertrucage : prends le temps de vérifier la source avant de croire ou de partager."
+   }
+  ],
+  "limites": "Gemini ne détecte que les contenus de l'IA de Google ; un résultat négatif ne prouve pas qu'une image est vraie. Les menus peuvent changer. L'image de la vidéo est un exemple inventé.",
+  "sources": [
+   "https://support.google.com/gemini/answer/16722517?hl=fr",
+   "https://blog.google/innovation-and-ai/products/ai-image-verification-gemini-app/",
+   "https://blog.google/intl/fr-ca/produits/explorez-obtenez-des-reponses/de-nouvelles-facons-dexploiter-la-fonctionnalite-a-propos-de-cette-image/",
+   "https://www.cnil.fr/fr/hypertrucage-deepfake"
+  ]
+ },
+ {
   "numero": "009",
   "titre": "Arrête l'IA d'apprendre de toi",
   "mots": [
