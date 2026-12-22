@@ -369,6 +369,30 @@ const ICONES = {
 
 const FICHES = [
  {
+  // Vidéo alternance (hors pilote) : publiée le 2026-12-22 à 20 h. Étapes reprises du README
+  // et de docs/mise-en-route.md du dépôt public candidatures-automatiques (lus le 2026-12-22).
+  mots:["ALTERNANCE","CANDIDATURE","CANDIDATURES","STAGE","LETTRE"],
+  date:"2026-12-22", icone:"mail", couleur:"#D6E4FF",
+  titre:"L'IA qui cherche ton alternance",
+  resume:"Pendant que tu dors, elle trouve les entreprises, écrit une lettre pour chacune et l'envoie depuis ton Gmail. Gratuit et open source.",
+  texte:"Tu donnes tes villes et ton CV. Le programme trouve les entreprises dans les annuaires publics, les range dans un Google Sheet (adresse, mail, téléphone), lit leur site et écrit une lettre pour chacune avec Claude. Au départ, il ne fait que des brouillons : rien ne part sans toi.",
+  etapes:[
+   ["Installe les outils","Python 3.11 ou plus (coche « Add python.exe to PATH »), puis Claude Code avec un abonnement Claude : c'est lui qui écrit les lettres."],
+   ["Récupère le programme","Sur GitHub, bouton « Code » puis « Download ZIP ». Décompresse-le et double-clique sur installer.bat."],
+   ["Remplis la page Configuration","Profil, métier, CV, villes. Relis le texte extrait de ton CV : les lettres ne s'appuient que sur lui."],
+   ["Connecte ton compte Google","Crée un accès gratuit dans la console Google Cloud (le guide détaillé montre chaque étape), puis clique sur « Connecter mon compte Google ». Ton Sheet se crée seul."],
+   ["Tes premières lettres","Dans l'interface : « Chercher des entreprises », « Trouver les mails », « Écrire les lettres », puis « Envoyer les candidatures ». Les mails attendent en brouillon dans Gmail : relis-les."],
+   ["Passe en automatique","Quand les lettres te vont, active « Envoi automatique ». 12 mails par jour au plus, relances comprises."]
+  ],
+  savoir:[
+   "Il faut un PC Windows (Mac et Linux pas encore testés), un compte Gmail et un abonnement Claude, qui est payant.",
+   "Beaucoup d'entreprises n'ont qu'un formulaire : elles passent en « à appeler », avec leur téléphone dans le Sheet.",
+   "Le bouton « Bloquer tous les envois » arrête tout. Ne partage jamais ton dossier : il contient ton CV et tes accès."
+  ],
+  pdf:"r/fiche-alternance.pdf",
+  liens:[["Le programme sur GitHub","https://github.com/kylliann-larcher/candidatures-automatiques"],["Le guide détaillé","https://github.com/kylliann-larcher/candidatures-automatiques/blob/main/docs/mise-en-route.md"]]
+ },
+ {
   // Vidéo 005 : publiée le 2026-12-15 ; offre gratuite de Make vérifiée ce jour-là.
   // video:"005" : ses étapes automatiques (etapes.json) ne font pas doublon avec cette fiche.
   cachee:false, video:"005",
