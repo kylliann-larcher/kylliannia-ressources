@@ -1,5 +1,36 @@
 [
  {
+  "numero": "012",
+  "titre": "3 arnaques à l'IA : zéro faute, c'est le piège",
+  "mots": [
+   "ARNAQUES",
+   "ARNAQUE"
+  ],
+  "date": "2026-12-23",
+  "verifie": "2026-12-23",
+  "resume": "L'IA efface les fautes qui trahissaient les arnaques. Trois réflexes : le SMS qui demande un code, le faux conseiller, le partage d'écran.",
+  "etapes": [
+   {
+    "titre": "Un SMS te demande un code : supprime-le",
+    "detail": "Les entreprises légitimes ne demandent jamais codes PIN, mots de passe, identifiants bancaires ou codes de sécurité par e-mail, SMS, réseaux sociaux ou téléphone. Ne cherche plus la faute d'orthographe : les outils d'IA permettent aux fraudeurs de la masquer. Tu peux signaler le message sur 33700.fr."
+   },
+   {
+    "titre": "Un « conseiller » t'appelle : raccroche et rappelle toi-même",
+    "detail": "Au moindre doute, mets fin à l'appel et vérifie l'identité de la personne. Rappelle avec un numéro que tu connais, jamais celui d'un message ou d'un appel suspect. Une intonation trop fluide ou robotique peut signaler un clonage vocal, mais les voix générées sont de plus en plus naturelles."
+   },
+   {
+    "titre": "On te demande de partager ton écran : refuse",
+    "detail": "N'installe jamais de logiciel d'accès à distance et ne partage jamais ton écran sans être sûr de la demande. Les banques ne te le demanderont jamais."
+   }
+  ],
+  "limites": "Le SMS et l'appel de la vidéo sont des exemples inventés. Ces réflexes réduisent le risque, ils ne remplacent pas ton jugement : au moindre doute, raccroche.",
+  "sources": [
+   "https://acpr.banque-france.fr/system/files/2026-01/FRAUDES%20ET%20ARNAQUES%20FINANCI%C3%88RES%20%C3%A0%20l%27%C3%A8re%20de%20l%27IA_0.pdf",
+   "https://www.33700.fr/"
+  ],
+  "heure": "18:00"
+ },
+ {
   "numero": "010",
   "titre": "Repérer une image faite par IA",
   "mots": [
