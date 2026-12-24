@@ -1,5 +1,38 @@
 [
  {
+  "numero": "013",
+  "titre": "À montrer à tes parents ce soir : 3 gestes contre les arnaques",
+  "mots": [
+   "PARENTS",
+   "ARNAQUE"
+  ],
+  "date": "2026-12-24",
+  "verifie": "2026-12-24",
+  "resume": "Le jour de l'arnaque, tu ne seras pas là. Trois gestes à faire ce soir sur le téléphone de tes parents : couper la sonnerie des inconnus, rappeler la banque au bon numéro, signaler les faux SMS.",
+  "etapes": [
+   {
+    "titre": "Les inconnus ne sonnent plus",
+    "detail": "iPhone : Réglages, Apps, Téléphone, Filtrer les correspondants inconnus, Ne pas afficher. Ces appels ne sonnent pas et vont sur la messagerie vocale ; les contacts enregistrés apparaissent toujours. Android (appli Téléphone de Google) : Plus d'options, Paramètres, Numéro de l'appelant et spam, Filtrer les appels indésirables (absent des appareils dotés de Call Screen)."
+   },
+   {
+    "titre": "Un message « de la banque » : jamais le numéro du message",
+    "detail": "Au moindre doute, mets fin à l'appel et rappelle un numéro que tu connais, par exemple celui au dos de la carte, jamais celui d'un message ou d'un appel suspect. Les entreprises légitimes ne demandent jamais codes ou identifiants par e-mail, SMS ou téléphone."
+   },
+   {
+    "titre": "Un SMS de colis bizarre : ne clique pas, signale-le",
+    "detail": "Sur 33700.fr, signale le message par le formulaire en ligne (ordinateur ou mobile) ou avec une capture d'écran. Les signalements sont transmis chaque jour aux opérateurs. En cas de doute, ne fais pas ce que dit le message."
+   }
+  ],
+  "limites": "Le message vocal et le SMS de la vidéo sont des exemples inventés. Les libellés peuvent changer selon la marque du téléphone et la version du système. Ces réglages filtrent les inconnus : ils ne remplacent pas le doute.",
+  "sources": [
+   "https://support.apple.com/fr-afri/111106",
+   "https://support.google.com/phoneapp/answer/3459196",
+   "https://acpr.banque-france.fr/system/files/2026-01/FRAUDES%20ET%20ARNAQUES%20FINANCI%C3%88RES%20%C3%A0%20l%27%C3%A8re%20de%20l%27IA_0.pdf",
+   "https://www.33700.fr/"
+  ],
+  "heure": "18:00"
+ },
+ {
   "numero": "012",
   "titre": "3 arnaques à l'IA : zéro faute, c'est le piège",
   "mots": [
