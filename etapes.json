@@ -1,5 +1,43 @@
 [
  {
+  "numero": "013b",
+  "titre": "Compte les numéros sans nom sur le téléphone de tes parents",
+  "mots": [
+   "NUMEROS"
+  ],
+  "date": "2026-12-24",
+  "verifie": "2026-12-24",
+  "resume": "Un geste à faire ce soir sur le téléphone de tes parents : compter les numéros sans nom, les faire taire, et vérifier que toi, tu sonnes encore.",
+  "etapes": [
+   {
+    "titre": "Compte les numéros sans nom",
+    "detail": "Ouvre l'appli Téléphone, puis les appels récents. Chaque numéro sans nom est un appel venu de quelqu'un qui n'est pas dans leurs contacts."
+   },
+   {
+    "titre": "Enregistre d'abord les numéros importants",
+    "detail": "Médecin, infirmière, voisins, aide à domicile : un numéro absent des contacts ne sonnera plus sur l'iPhone après le réglage."
+   },
+   {
+    "titre": "iPhone : fais taire les inconnus",
+    "detail": "Réglages, Apps, Téléphone, Filtrer les correspondants inconnus, Ne pas afficher. Ces appels ne sonnent pas et vont sur la messagerie vocale ; les contacts enregistrés apparaissent toujours."
+   },
+   {
+    "titre": "Android : filtre les appels indésirables",
+    "detail": "Appli Téléphone de Google : Plus d'options (trois points), Paramètres, Numéro de l'appelant et spam, Filtrer les appels indésirables. Seuls les appels jugés indésirables sont filtrés. Option absente des appareils dotés de Call Screen."
+   },
+   {
+    "titre": "Vérifie que toi, tu es dans leurs contacts",
+    "detail": "Cherche ton prénom dans leurs contacts. Si tu n'y es pas, ton appel ne sonnera plus non plus."
+   }
+  ],
+  "limites": "Si tes parents attendent un appel important d'un numéro inconnu, laisse le réglage iPhone sur « Jamais ». Les libellés peuvent changer selon la marque et la version. La liste d'appels de la vidéo est un exemple inventé.",
+  "sources": [
+   "https://support.apple.com/fr-afri/111106",
+   "https://support.google.com/phoneapp/answer/3459196"
+  ],
+  "heure": "20:00"
+ },
+ {
   "numero": "013",
   "titre": "À montrer à tes parents ce soir : 3 gestes contre les arnaques",
   "mots": [
