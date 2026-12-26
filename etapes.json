@@ -1,5 +1,39 @@
 [
  {
+  "numero": "015",
+  "titre": "Ton nom sur Google : voir ce qui sort, demander à le retirer",
+  "mots": [
+   "GOOGLE",
+   "NOM"
+  ],
+  "date": "2026-12-26",
+  "verifie": "2026-12-26",
+  "resume": "Tape ton nom entre guillemets sur Google, regarde ce qui sort sur toi, puis demande la suppression d'un résultat avec « Résultats vous concernant ». La page, elle, reste sur son site.",
+  "etapes": [
+   {
+    "titre": "Tape ton nom entre guillemets",
+    "detail": "Dans Google, tape ton nom entre guillemets : Google cherche alors l'expression exacte.",
+    "copier": "\"Prénom Nom\""
+   },
+   {
+    "titre": "Ouvre « Résultats vous concernant »",
+    "detail": "Dans l'appli Google : ta photo de profil, puis Résultats vous concernant. Sur le web : myactivity.google.com/results-about-you, connecté à ton compte. Choisis « Commencer », puis entre ton nom et tes coordonnées."
+   },
+   {
+    "titre": "Demande la suppression du résultat",
+    "detail": "Dans l'onglet « À examiner », ouvre le résultat puis choisis « Demande de suppression ». Depuis la recherche : le panneau d'informations du résultat, Supprimer le résultat, « Mes informations personnelles y sont indiquées, ce que je ne veux pas »."
+   }
+  ],
+  "limites": "Google retire le résultat de sa recherche : la page reste en ligne sur son site, que la demande soit acceptée ou refusée. Pour la faire disparaître, contacte le propriétaire du site. Google n'indique pas dans quels pays l'outil est proposé : s'il manque, passe par le formulaire de suppression de Google (droit au déréférencement, démarche expliquée par la CNIL). Les résultats de la vidéo sont des exemples inventés.",
+  "sources": [
+   "https://support.google.com/websearch/answer/2466433?hl=fr",
+   "https://support.google.com/websearch/answer/12719076?hl=fr",
+   "https://myactivity.google.com/results-about-you",
+   "https://www.cnil.fr/fr/le-droit-au-dereferencement"
+  ],
+  "heure": "18:00"
+ },
+ {
   "numero": "013b",
   "titre": "Compte les numéros sans nom sur le téléphone de tes parents",
   "mots": [
